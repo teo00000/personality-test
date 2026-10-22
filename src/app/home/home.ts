@@ -12,4 +12,6 @@ export class Home {
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
   }
+
+  currentYear: number = new Date().getFullYear();
 }

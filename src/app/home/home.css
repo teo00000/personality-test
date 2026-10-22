@@ -927,3 +927,51 @@
     transition: none;
   }
 }
+
+.footer {
+  background-color: #f9f9f9; /* Light background */
+  padding: 20px;
+  text-align: center;
+}
+
+.footer-brand {
+  margin-bottom: 10px;
+}
+
+.footer-logo {
+  font-size: 1.5em;
+  color: #333; /* Adjust based on brand color */
+}
+
+.footer-tagline {
+  font-size: 1em;
+  color: #666;
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.footer-nav a {
+  color: #007bff; /* Link color */
+  text-decoration: none;
+}
+
+.footer-legal {
+  margin: 15px 0;
+}
+
+.footer-legal a {
+  margin: 0 8px;
+  color: #007bff; /* Link color */
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  font-size: 0.9em;
+  color: #666;
+}
