@@ -1,16 +1,10 @@
-
 <header class="site-header">
   <div class="container header-container">
     <a class="site-logo" href="#home" aria-label="მთავარ გვერდზე გადასვლა">
       LOGO
     </a>
 
-    <nav
-      class="navbar"
-      [class.is-open]="isMenuOpen"
-      id="primary-navigation"
-      aria-label="მთავარი ნავიგაცია"
-    >
+    <nav class="navbar" [class.is-open]="isMenuOpen" id="primary-navigation" aria-label="მთავარი ნავიგაცია">
       <ul class="navbar-list">
         <li>
           <a class="navbar-link" href="#about">
@@ -38,29 +32,11 @@
       </ul>
     </nav>
 
-    <button
-      class="menu-toggle"
-      type="button"
-      [attr.aria-label]="isMenuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'"
-      aria-controls="primary-navigation"
-      [attr.aria-expanded]="isMenuOpen"
-      (click)="toggleMenu()"
-    >
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          d="M4 6H20M4 12H20M4 18H20"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
+    <button class="menu-toggle" type="button" [attr.aria-label]="isMenuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'"
+      aria-controls="primary-navigation" [attr.aria-expanded]="isMenuOpen" (click)="toggleMenu()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+        focusable="false">
+        <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
     </button>
   </div>
@@ -74,10 +50,18 @@
       და მიიღე ინდივიდუალური რეკომენდაციები შემდეგი ნაბიჯებისთვის.
     </p>
 
-    <p class="hero-text">უპასუხე 48 კითხვას და გაიგე როგორ მუშაობს შენი პიროვნება</p>
+    <p class="hero-text">უპასუხე 52 კითხვას და გაიგე როგორ მუშაობს შენი პიროვნება</p>
 
 
-    <p class="hero-text">შეზღუდული დროით სიმბოლურ ფასად 14 ლარად</p>
+    <div class="hero-price">
+      <span class="price-label">შეზღუდული დროით სპეციალური ფასი</span>
+      <div class="price-amount">
+        <span class="price-number">14</span>
+        <span class="price-currency">₾</span>
+      </div>
+      <span class="price-note">ერთჯერადი გადახდა</span>
+    </div>
+
 
     <button class="hero-button">
       გაიარე ტესტი
@@ -183,14 +167,10 @@
       <article class="how-it-works__card">
         <span class="how-it-works__number">01</span>
 
-        <div class="how-it-works__icon how-it-works__icon--green"
-             aria-hidden="true">
+        <div class="how-it-works__icon how-it-works__icon--green" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
-            <rect x="5" y="4.5" width="14" height="16" rx="2"
-                  stroke="currentColor" stroke-width="1.7"/>
-            <path d="M9 9h6M9 13h6M9 17h3"
-                  stroke="currentColor" stroke-width="1.7"
-                  stroke-linecap="round"/>
+            <rect x="5" y="4.5" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.7" />
+            <path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
           </svg>
         </div>
 
@@ -207,12 +187,10 @@
       <article class="how-it-works__card">
         <span class="how-it-works__number">02</span>
 
-        <div class="how-it-works__icon how-it-works__icon--blue"
-             aria-hidden="true">
+        <div class="how-it-works__icon how-it-works__icon--blue" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M12 20s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.5A4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"
-                  stroke="currentColor" stroke-width="1.7"
-                  stroke-linecap="round" stroke-linejoin="round"/>
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
 
@@ -230,14 +208,11 @@
       <article class="how-it-works__card">
         <span class="how-it-works__number">03</span>
 
-        <div class="how-it-works__icon how-it-works__icon--purple"
-             aria-hidden="true">
+        <div class="how-it-works__icon how-it-works__icon--purple" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9"
-                    stroke="currentColor" stroke-width="1.7"/>
-            <path d="m7.5 12.5 3 3 6-7"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+            <path d="m7.5 12.5 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
           </svg>
         </div>
 
@@ -255,8 +230,7 @@
     </div>
 
     <aside class="how-it-works__note">
-      <span class="how-it-works__note-mark"
-            aria-hidden="true">✦</span>
+      <span class="how-it-works__note-mark" aria-hidden="true">✦</span>
 
       <p>
         <strong>იყავი გულწრფელი საკუთარ თავთან.</strong>
