@@ -10,8 +10,12 @@ export const routes: Routes = [
   {
     path: 'test-intro',
     title: 'Start the Test | Personality Test',
-    loadComponent: () => 
-      import('./pages/test-intro/test-intro').then(m => m.TestIntro)
+    loadComponent: () => import('./pages/test-intro/test-intro').then((m) => m.TestIntro),
+  },
+  {
+    path: 'test',
+    title: 'პიროვნული ტესტი | გაიცანი საკუთარი თავი',
+    loadComponent: () => import('./pages/test/test').then((m) => m.Test),
   },
   {
     path: 'privacy-policy',
