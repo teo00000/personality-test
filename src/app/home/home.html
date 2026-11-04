@@ -1,46 +1,4 @@
-<header class="site-header">
-  <div class="container header-container">
-    <a class="site-logo" href="#home" aria-label="მთავარ გვერდზე გადასვლა">
-      LOGO
-    </a>
-
-    <nav class="navbar" [class.is-open]="isMenuOpen" id="primary-navigation" aria-label="მთავარი ნავიგაცია">
-      <ul class="navbar-list">
-        <li>
-          <a class="navbar-link" href="#about">
-            ტესტის შესახებ
-          </a>
-        </li>
-
-        <li>
-          <a class="navbar-link" href="#how-it-works">
-            როგორ მუშაობს
-          </a>
-        </li>
-
-        <li>
-          <a class="navbar-link" href="#about-mentor">
-            მენტორის შესახებ
-          </a>
-        </li>
-
-        <li>
-          <a class="navbar-link" href="#faq">
-            ხშირად დასმული კითხვები
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <button class="menu-toggle" type="button" [attr.aria-label]="isMenuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'"
-      aria-controls="primary-navigation" [attr.aria-expanded]="isMenuOpen" (click)="toggleMenu()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-        focusable="false">
-        <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-    </button>
-  </div>
-</header>
+<app-header></app-header>
 
 <section class="hero">
   <div class="container hero-content">
@@ -62,8 +20,7 @@
       <span class="price-note">ერთჯერადი გადახდა</span>
     </div>
 
-
-    <button class="hero-button">
+    <button class="hero-button" type="button" routerLink="/test-intro">
       გაიარე ტესტი
     </button>
   </div>
@@ -364,27 +321,4 @@
   </div>
 </section>
 
-<footer class="container footer">
-  <div class="footer-brand">
-    <h1 class="footer-logo">[Brand Name]</h1>
-    <p class="footer-tagline">უწვდეთ საკუთარ შესაძლებლობებს და გაიაზრეთ საკუთარი თავის.</p>
-  </div>
-  <nav class="footer-nav">
-    <ul>
-      <li><a routerLink="/">მთავარი</a></li>
-      <li><a routerLink="/how-it-works">როგორ მუშაობს</a></li>
-      <li><a routerLink="/mentor">მენტორის შესახებ</a></li>
-      <li><a routerLink="/faq">ხშირად დასმული კითხვები</a></li>
-    </ul>
-  </nav>
-  <div class="footer-legal">
-    <a routerLink="/privacy-policy">კონფიდენციალურობის პოლიტიკა</a>
-    <a routerLink="/terms">წესები და პირობები</a>
-  </div>
-  <div class="footer-contact">
-    <!-- Contact information can be added here if available -->
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; {{ currentYear }} [Brand Name]. ყველა უფლებები დაცულია.</p>
-  </div>
-</footer>
+<app-footer></app-footer>

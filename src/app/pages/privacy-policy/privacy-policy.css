@@ -1,0 +1,281 @@
+
+/* =========================
+   PRIVACY PAGE - MOBILE
+========================= */
+
+.privacy-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 12px 36px;
+  background-color: #f9fafb;
+  color: #1f2937;
+}
+
+.privacy-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.privacy-header {
+  margin-bottom: 36px;
+}
+
+.page-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.privacy-header h1 {
+  margin: 0 0 16px;
+  color: #111827;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.updated-date {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.header-divider {
+  width: 48px;
+  height: 3px;
+  margin: 28px 0;
+  background-color: #374151;
+  border-radius: 4px;
+}
+
+.intro {
+  margin: 0;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================
+   POLICY SECTIONS
+========================= */
+
+.policy-section {
+  margin-bottom: 30px;
+}
+
+.policy-section h2 {
+  margin: 0 0 16px;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.policy-section h3 {
+  margin: 24px 0 10px;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.policy-section p {
+  margin: 0 0 14px;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.policy-section ul {
+  margin: 12px 0 18px;
+  padding-left: 24px;
+}
+
+.policy-section li {
+  margin-bottom: 9px;
+  padding-left: 4px;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.policy-section li::marker {
+  color: #6b7280;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.service-item {
+  margin: 20px 0;
+  padding: 18px 16px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.service-item h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.service-item p {
+  margin: 0;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-section {
+  margin-top: 48px;
+}
+
+.contact-details {
+  margin-top: 20px;
+  padding: 18px 16px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.contact-details p {
+  margin-bottom: 10px;
+}
+
+.contact-details p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-details strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.privacy-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.privacy-footer p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================
+   LARGER MOBILE / TABLET
+   481px+
+========================= */
+
+
+/* =========================
+   TABLET - 701px+
+========================= */
+
+@media (min-width: 701px) {
+
+  .privacy-page {
+    padding: 32px 16px 48px;
+  }
+
+  .privacy-container {
+    padding: 36px 28px;
+    border-radius: 12px;
+  }
+
+  .privacy-header {
+    margin-bottom: 36px;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .policy-section {
+    margin-bottom: 30px;
+  }
+
+  .policy-section h2 {
+    font-size: 19px;
+  }
+
+  .policy-section p,
+  .policy-section li {
+    font-size: 15px;
+  }
+
+  .service-item {
+    padding: 18px 20px;
+  }
+
+  .contact-details {
+    padding: 22px 24px;
+  }
+}
+
+/* =========================
+   DESKTOP - 901px+
+========================= */
+
+@media (min-width: 901px) {
+
+  .privacy-page {
+    padding: 64px 20px 80px;
+  }
+
+  .privacy-container {
+    padding: 56px 64px;
+  }
+
+  .privacy-header {
+    margin-bottom: 48px;
+  }
+
+  .privacy-header h1 {
+    font-size: clamp(26px, 4vw, 34px);
+  }
+
+  .policy-section {
+    margin-bottom: 36px;
+  }
+
+  .policy-section h2 {
+    font-size: 21px;
+  }
+
+  .policy-section h3 {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

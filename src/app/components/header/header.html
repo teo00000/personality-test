@@ -1,0 +1,76 @@
+<header class="site-header">
+  <div class="container header-container">
+
+    <!-- Logo -->
+    <a class="site-logo" routerLink="/" aria-label="მთავარ გვერდზე გადასვლა">
+      LOGO
+    </a>
+
+    <!-- Main navigation -->
+    <nav
+      class="navbar"
+      [class.is-open]="isMenuOpen"
+      id="primary-navigation"
+      aria-label="მთავარი ნავიგაცია"
+    >
+      <ul class="navbar-list">
+        <li>
+          <a class="navbar-link" href="#about" (click)="closeMenu()">
+            ტესტის შესახებ
+          </a>
+        </li>
+
+        <li>
+          <a class="navbar-link" href="#how-it-works" (click)="closeMenu()">
+            როგორ მუშაობს
+          </a>
+        </li>
+
+        <li>
+          <a class="navbar-link" href="#about-mentor" (click)="closeMenu()">
+            მენტორის შესახებ
+          </a>
+        </li>
+
+        <li>
+          <a class="navbar-link" href="#faq" (click)="closeMenu()">
+            ხშირად დასმული კითხვები
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Primary CTA -->
+    <a class="header-cta" routerLink="/test-intro">
+      დაიწყე ტესტი
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-label]="isMenuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'"
+      aria-controls="primary-navigation"
+      [attr.aria-expanded]="isMenuOpen"
+      (click)="toggleMenu()"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M4 6H20M4 12H20M4 18H20"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+
+  </div>
+</header>
