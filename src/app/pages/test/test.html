@@ -49,98 +49,72 @@
 
   <!-- Main content -->
   <main class="test-main">
-
-    <section class="test-container">
-
-      <!-- Progress -->
+  <section class="test-container">
+    @if (isLoading()) {
+      <p role="status">კითხვები იტვირთება...</p>
+    } @else if (hasError()) {
+      <p role="alert">კითხვები ვერ ჩაიტვირთა. სცადეთ გვერდის განახლება.</p>
+    } @else if (currentQuestion(); as question) {
       <div class="progress-section">
-
         <div class="progress-info">
-          <span>კითხვა 12 / 52</span>
-          <span>23%</span>
+          <span>კითხვა {{ currentIndex() + 1 }} / {{ questions().length }}</span>
+          <span>{{ progress() }}%</span>
         </div>
-
         <div
           class="progress-track"
           role="progressbar"
           aria-label="ტესტის მიმდინარეობა"
-          aria-valuenow="23"
+          [attr.aria-valuenow]="progress()"
           aria-valuemin="0"
           aria-valuemax="100"
         >
-          <div class="progress-fill"></div>
+          <div class="progress-fill" [style.width.%]="progress()"></div>
         </div>
-
       </div>
 
-
-      <!-- Question -->
       <div class="question-section">
-
-        <h1 class="question-title">
-          როგორ რეაგირებთ რთულ სიტუაციებში?
-        </h1>
-
+        <h1 class="question-title">{{ question.text }}</h1>
         <p class="question-description">
-          აირჩიეთ პასუხი, რომელიც ყველაზე მეტად შეესაბამება თქვენს
-          პიროვნებას.
+          აირჩიეთ პასუხი, რომელიც ყველაზე მეტად შეესაბამება თქვენს პიროვნებას.
         </p>
 
-
-        <!-- Answers -->
         <div class="answers-list">
-
-          <label class="answer-option">
-            <input type="radio" name="answer" value="1">
-            <span class="radio-circle"></span>
-            <span class="answer-text">სრულიად არ ვეთანხმები</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="answer" value="2">
-            <span class="radio-circle"></span>
-            <span class="answer-text">არ ვეთანხმები</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="answer" value="3">
-            <span class="radio-circle"></span>
-            <span class="answer-text">არც ვეთანხმები, არც არ ვეთანხმები</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="answer" value="4">
-            <span class="radio-circle"></span>
-            <span class="answer-text">ვეთანხმები</span>
-          </label>
-
-          <label class="answer-option">
-            <input type="radio" name="answer" value="5">
-            <span class="radio-circle"></span>
-            <span class="answer-text">სრულიად ვეთანხმები</span>
-          </label>
-
+          @for (option of question.answer_options; track option.id) {
+            <label class="answer-option">
+              <input
+                type="radio"
+                [name]="'question-' + question.id"
+                [value]="option.id"
+                [checked]="selectedAnswers()[question.id] === option.id"
+                (change)="selectAnswer(question.id, option.id)"
+              />
+              <span class="radio-circle"></span>
+              <span class="answer-text">{{ option.text }}</span>
+            </label>
+          }
         </div>
 
-
-        <!-- Navigation buttons -->
         <div class="question-navigation">
-
-          <button class="previous-button" type="button">
+          <button
+            class="previous-button"
+            type="button"
+            [disabled]="currentIndex() === 0"
+            (click)="previous()"
+          >
             წინა კითხვა
           </button>
-
-          <button class="next-button" type="button">
-            შემდეგი
-            <span aria-hidden="true">→</span>
+          <button
+            class="next-button"
+            type="button"
+            [disabled]="!selectedAnswers()[question.id] || currentIndex() === questions().length - 1"
+            (click)="next()"
+          >
+            შემდეგი <span aria-hidden="true">→</span>
           </button>
-
         </div>
-
       </div>
-
-    </section>
-
-  </main>
+    }
+  </section>
+</main>
 
 </div>
