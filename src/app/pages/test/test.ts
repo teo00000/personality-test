@@ -26,7 +26,13 @@ export class Test implements OnInit {
 
   async ngOnInit(): Promise<void> {
     try {
-      this.questions.set(await this.questionService.getQuestions());
+      const questions = await this.questionService.loadQuestions();
+
+      if (!questions.length) {
+        throw new Error('No questions available.');
+      }
+
+      this.questions.set(questions);
     } catch (error) {
       console.error('Failed to load questions:', error);
       this.hasError.set(true);
