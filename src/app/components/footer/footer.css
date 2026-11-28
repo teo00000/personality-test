@@ -1,112 +1,92 @@
+:host {
+  display: block;
+}
+
+/* ===== მობილური ===== */
 .footer {
+  padding: var(--space-8) 0 var(--space-6);
+  background: var(--color-surface);
+  border-top: 3px solid var(--color-accent);
+}
+
+.footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 26px;
-  width: 100%;
-  max-width: none;
-  padding: 36px 20px 20px;
-  border-top: 1px solid #e5e7eb;
-  background: #f9fafb;
+  gap: var(--space-6);
 }
 
 .footer-brand {
-  max-width: 340px;
+  max-width: 22rem;
 }
 
 .footer-logo {
-  margin: 0 0 12px;
-  color: #166534;
-  font-size: 1.4rem;
-  font-weight: 800;
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.footer-logo-accent {
+  color: var(--color-primary);
 }
 
 .footer-tagline {
   margin: 0;
-  color: #6b7280;
-  font-size: 0.88rem;
-  line-height: 1.9;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
 .footer-nav ul {
-  display: grid;
-  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.footer-nav a,
-.footer-legal a {
-  color: #4b5563;
-  font-size: 0.88rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
 }
 
 .footer-legal {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
 }
 
-.footer-contact {
-  display: none;
-  min-width: 0;
+.footer-nav a,
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
 }
 
 .footer-nav a:hover,
 .footer-legal a:hover {
-  color: #15803d;
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 .footer-bottom {
-  grid-column: auto;
-  padding-top: 22px;
-  border-top: 1px solid #e5e7eb;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
 }
 
 .footer-bottom p {
   margin: 0;
-  color: #9ca3af;
-  font-size: 0.8rem;
-  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
-@media (min-width: 701px) {
-  .container {
-    width: min(100% - 40px, 1120px);
-  }
-
+/* ===== ტაბლეტი და დიდი ეკრანი ===== */
+@media (min-width: 768px) {
   .footer {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    padding: 52px max(20px, calc((100% - 1120px) / 2)) 24px;
+    padding-top: 3rem;
   }
 
-  .footer-contact {
-    display: block;
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: var(--space-8);
   }
 
   .footer-bottom {
     grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 901px) {
-  .footer {
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 36px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }
