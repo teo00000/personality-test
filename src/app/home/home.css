@@ -1,391 +1,211 @@
 :host {
   display: block;
-  color: #1f2937;
-  font-family: "Noto Sans Georgian", sans-serif;
-  line-height: 1.7;
   overflow-wrap: break-word;
 }
 
-/* =========================
-   HERO - MOBILE
-========================= */
-
+/* ===== Hero: მობილური ===== */
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding: 60px 0 68px;
+  padding: 3.5rem 0 4rem;
+  text-align: center;
   background:
-    radial-gradient(ellipse at 85% 15%, #d1fae5 0, transparent 35%),
-    linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #eff6ff 100%);
+    radial-gradient(ellipse at 85% 10%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 45%),
+    linear-gradient(135deg, var(--color-primary-soft), var(--color-surface) 65%);
 }
 
 .hero-content {
-  max-width: 850px;
-  text-align: center;
+  max-width: 53rem;
 }
 
-.hero-text {
-  max-width: 760px;
-  margin: 0 auto 20px;
-  color: #4b5563;
-  font-size: 0.95rem;
-  line-height: 1.9;
-}
-
-.hero-text:first-child {
-  color: #1f2937;
-  font-size: clamp(1.3rem, 5vw, 1.65rem);
-  font-weight: 700;
+.hero-title {
+  font-size: clamp(1.3rem, 5vw, 2rem);
   line-height: 1.6;
 }
 
-.hero-text:nth-child(2) {
-  margin-top: 22px;
-  font-size: 0.88rem;
+.hero-text {
+  color: var(--color-text-muted);
 }
-
-/* =========================
-   PRICE
-========================= */
 
 .hero-price {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: fit-content;
-  min-width: 210px;
-  margin: 28px auto 26px;
-  padding: 18px 26px;
-  border: 1px solid #bbf7d0;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 35px rgba(22, 101, 52, 0.08);
+  max-width: 100%;
+  margin: var(--space-8) auto var(--space-6);
 }
 
 .price-label {
-  color: #166534;
-  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
 .price-amount {
   display: flex;
   align-items: baseline;
-  gap: 5px;
-  margin: 2px 0;
-  color: #14532d;
+  gap: var(--space-1);
+  color: var(--color-primary);
   line-height: 1.25;
+  font-weight: 700;
 }
 
 .price-number {
   font-size: 3rem;
-  font-weight: 800;
-  letter-spacing: -2px;
 }
 
 .price-currency {
   font-size: 2rem;
-  font-weight: 700;
 }
 
 .price-note {
-  color: #6b7280;
-  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
-
-/* =========================
-   BUTTON
-========================= */
 
 .hero-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  max-width: 340px;
-  min-height: 54px;
-  padding: 14px 32px;
-  border: none;
-  border-radius: 14px;
-  background: #15803d;
-  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.2);
-  color: #fff;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  max-width: 21rem;
 }
 
-.hero-button:hover {
-  background: #166534;
-  box-shadow: 0 10px 24px rgba(21, 128, 61, 0.25);
-  transform: translateY(-2px);
-}
-
-.hero-button:focus-visible,
-.navbar-link:focus-visible,
-.site-logo:focus-visible,
-.menu-toggle:focus-visible {
-  outline: 3px solid #86efac;
-  outline-offset: 4px;
-}
-
-/* =========================
-   SHARED SECTIONS
-========================= */
-
+/* ===== საერთო სექციები ===== */
 .insights,
 .how-it-works,
 .faq {
-  padding: 64px 0;
-  scroll-margin-top: 90px;
+  padding: 4rem 0;
+  scroll-margin-top: 5.5rem;
 }
 
-.insights {
-  background: #fff;
-}
-
-.how-it-works {
-  background: #f9fafb;
-}
-
+.insights,
 .faq {
-  background: #fff;
+  background: var(--color-surface);
 }
 
-.insights__intro,
-.how-it-works__header,
-.faq__header {
-  max-width: 700px;
-  margin: 0 auto 32px;
+.section-intro {
+  max-width: 44rem;
+  margin: 0 auto var(--space-8);
   text-align: center;
 }
 
-.section-eyebrow,
-.how-it-works__eyebrow,
-.faq__eyebrow {
+.section-eyebrow {
   display: inline-block;
-  margin-bottom: 12px;
-  color: #15803d;
-  font-size: 0.85rem;
+  margin-bottom: var(--space-3);
+  color: var(--color-secondary);
+  font-size: var(--font-size-sm);
   font-weight: 700;
-  letter-spacing: 0.02em;
 }
 
-.insights__title,
-.how-it-works__title,
-.faq__title {
-  margin: 0 0 18px;
-  color: #111827;
-  font-size: 1.55rem;
-  font-weight: 800;
-  line-height: 1.45;
-}
-
-.insights__description,
-.how-it-works__description,
-.faq__description {
-  margin: 0;
-  color: #6b7280;
-  font-size: 0.92rem;
-  line-height: 1.9;
-}
-
-/* =========================
-   BENEFIT CARDS
-========================= */
-
-.insights__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-.insight-card {
-  padding: 24px;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  background: #fff;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.insight-card:hover {
-  transform: translateY(-4px);
-  border-color: #bbf7d0;
-  box-shadow: 0 16px 35px rgba(31, 41, 55, 0.07);
-}
-
-.insight-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-  border-radius: 14px;
-  background: #dcfce7;
-  color: #166534;
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.insight-card__title,
-.how-it-works__card-title {
-  margin: 0 0 12px;
-  color: #1f2937;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.insight-card__description,
+.section-description,
+.insight-card p,
 .how-it-works__card-text {
   margin: 0;
-  color: #6b7280;
-  font-size: 0.92rem;
-  line-height: 1.9;
+  color: var(--color-text-muted);
 }
 
-.insights__note {
-  max-width: 780px;
-  margin: 24px auto 0;
-  padding: 14px 16px;
-  border-left: 3px solid #86efac;
-  border-radius: 0 12px 12px 0;
-  background: #f0fdf4;
-  color: #4b5563;
-  font-size: 0.85rem;
-  line-height: 1.8;
-}
-
-/* =========================
-   HOW IT WORKS
-========================= */
-
+/* ===== ბარათები ===== */
+.insights__grid,
 .how-it-works__steps {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
-.how-it-works__card {
-  position: relative;
-  padding: 24px;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  background: #fff;
-}
-
-.how-it-works__number {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  color: #d1d5db;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
+.insight-card__icon,
 .how-it-works__icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 24px;
-  border-radius: 16px;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-weight: 700;
+}
+
+.how-it-works__card {
+  position: relative;
+}
+
+.how-it-works__number {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  color: var(--color-text-muted);
+  font-weight: 700;
 }
 
 .how-it-works__icon svg {
-  width: 27px;
-  height: 27px;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .how-it-works__icon--green {
-  background: #dcfce7;
-  color: #15803d;
+  color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
 }
 
 .how-it-works__icon--blue {
-  background: #dbeafe;
-  color: #2563eb;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent) 35%, var(--color-surface));
 }
 
-.how-it-works__icon--purple {
-  background: #ede9fe;
-  color: #7c3aed;
+/* ===== შენიშვნები ===== */
+.insights__note,
+.how-it-works__note {
+  max-width: 48rem;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-md);
+}
+
+.insights__note {
+  font-size: var(--font-size-sm);
 }
 
 .how-it-works__note {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  max-width: 760px;
-  margin: 24px auto 0;
-  padding: 18px;
-  border: 1px solid #bbf7d0;
-  border-radius: 16px;
-  background: #f0fdf4;
-}
-
-.how-it-works__note-mark {
-  flex-shrink: 0;
-  color: #15803d;
-  font-size: 1.3rem;
+  gap: var(--space-3);
 }
 
 .how-it-works__note p {
   margin: 0;
-  color: #4b5563;
-  font-size: 0.92rem;
-  line-height: 1.9;
 }
 
+.how-it-works__note-mark,
 .how-it-works__note strong {
-  color: #166534;
+  color: var(--color-primary);
 }
 
-/* =========================
-   FAQ
-========================= */
-
+/* ===== FAQ ===== */
 .faq__list {
   display: grid;
-  gap: 14px;
-  max-width: 850px;
+  gap: var(--space-3);
+  max-width: 53rem;
   margin: 0 auto;
 }
 
 .faq__item {
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  background: #fff;
-  transition: border-color 0.2s ease;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .faq__item[open] {
-  border-color: #86efac;
+  border-color: var(--color-primary);
 }
 
 .faq__question {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 18px 16px;
-  color: #1f2937;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.7;
-  cursor: pointer;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: 600;
   list-style: none;
+  cursor: pointer;
 }
 
 .faq__question::-webkit-details-marker {
@@ -395,27 +215,26 @@
 .faq__icon {
   position: relative;
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
-  background: #dcfce7;
+  background: var(--color-primary-soft);
 }
 
 .faq__icon::before,
 .faq__icon::after {
-  position: absolute;
-  top: 10px;
-  left: 6px;
-  width: 10px;
-  height: 2px;
-  border-radius: 2px;
-  background: #166534;
   content: "";
+  position: absolute;
+  inset: 0;
+  width: 0.625rem;
+  height: 2px;
+  margin: auto;
+  background: var(--color-primary);
 }
 
 .faq__icon::after {
   transform: rotate(90deg);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s;
 }
 
 .faq__item[open] .faq__icon::after {
@@ -423,26 +242,21 @@
 }
 
 .faq__answer {
-  padding: 0 16px 18px;
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text-muted);
 }
 
 .faq__answer p {
   margin: 0;
-  color: #6b7280;
-  font-size: 0.88rem;
-  line-height: 1.9;
 }
 
 .faq__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-  color: #6b7280;
-  font-size: 0.9rem;
-  text-align: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
 }
 
 .faq__footer p {
@@ -450,163 +264,39 @@
 }
 
 .faq__contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #15803d;
   font-weight: 700;
   text-decoration: none;
 }
 
-.faq__contact-link:hover {
-  color: #166534;
-}
-
-/* =========================
-   TABLET - 701px+
-========================= */
-
-@media (min-width: 701px) {
-
-  .container {
-    width: min(100% - 40px, 1120px);
-  }
-
-  /* HERO */
-
+/* ===== ტაბლეტი ===== */
+@media (min-width: 768px) {
   .hero {
-    padding: 88px 0 96px;
-  }
-
-  .hero-text {
-    font-size: 1.1rem;
-  }
-
-  .hero-text:first-child {
-    font-size: clamp(1.35rem, 3vw, 2rem);
-  }
-
-  .hero-text:nth-child(2) {
-    font-size: 0.98rem;
-  }
-
-  .hero-price {
-    min-width: 220px;
-    margin: 32px auto 26px;
-    padding: 20px 32px;
-  }
-
-  .price-number {
-    font-size: 3.4rem;
+    padding: 5.5rem 0 6rem;
   }
 
   .hero-button {
     width: auto;
-    max-width: none;
   }
-
-  /* SECTIONS */
 
   .insights,
   .how-it-works,
   .faq {
-    padding: 88px 0;
+    padding: 5.5rem 0;
   }
 
-  .insights__intro,
-  .how-it-works__header,
-  .faq__header {
-    margin-bottom: 48px;
+  .section-title {
+    font-size: var(--font-size-xl);
   }
-
-  .insights__title,
-  .how-it-works__title,
-  .faq__title {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-  }
-
-  .insights__description,
-  .how-it-works__description,
-  .faq__description {
-    font-size: 1rem;
-  }
-
-  /* CARDS */
 
   .insights__grid,
   .how-it-works__steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .insight-card,
-  .how-it-works__card {
-    padding: 24px 20px;
-  }
-
-  .insight-card__icon {
-    margin-bottom: 22px;
-  }
-
-  .insights__note {
-    margin-top: 32px;
-    padding: 16px 20px;
-  }
-
-  .how-it-works__note {
-    margin-top: 36px;
-    padding: 22px 24px;
-  }
-
-  /* FAQ */
-
-  .faq__question {
-    gap: 20px;
-    padding: 22px 24px;
-    font-size: 0.98rem;
-  }
-
-  .faq__answer {
-    padding: 0 24px 22px;
-  }
-
-  .faq__answer p {
-    font-size: 0.92rem;
-  }
-
-  .faq__footer {
-    margin-top: 40px;
-    font-size: 1rem;
+    gap: var(--space-6);
   }
 }
-
-/* =========================
-   DESKTOP - 901px+
-========================= */
-
-@media (min-width: 901px) {
-  .insights__grid,
-  .how-it-works__steps {
-    gap: 24px;
-  }
-
-  .insight-card,
-  .how-it-works__card {
-    padding: 30px 26px;
-  }
-}
-
-/* =========================
-   REDUCED MOTION
-========================= */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .faq__icon::after {
+    transition: none;
   }
 }

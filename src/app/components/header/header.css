@@ -1,52 +1,95 @@
+:host {
+  display: contents; /* რომ sticky header-მა იმუშაოს */
+}
+
+/* ===== header ===== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border-bottom: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-card);
 }
 
 .header-container {
-  position: relative;
-  min-height: 66px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-2);
+  min-height: 4rem;
 }
 
+/* ===== ლოგო ===== */
 .site-logo {
+  display: inline-flex;
   flex-shrink: 0;
-  color: #166534;
-  font-size: 1.4rem;
-  font-weight: 800;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: auto;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
 }
 
+.site-logo-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.site-logo-accent {
+  color: var(--color-primary);
+}
+
+/* ===== CTA (ძირითადი სტილი მოდის .btn .btn-primary-დან) ===== */
+.header-cta {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+/* ===== მენიუს ღილაკი ===== */
 .menu-toggle {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #fff;
-  color: #166534;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 
+.menu-toggle:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ===== ნავიგაცია: მობილური ===== */
 .navbar {
   display: none;
   position: absolute;
-  top: calc(100% + 1px);
-  left: -16px;
-  right: -16px;
-  padding: 12px 16px 20px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #fff;
-  box-shadow: 0 14px 20px rgba(31, 41, 55, 0.07);
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  padding: var(--space-2) var(--page-gutter) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
 .navbar.is-open {
@@ -55,94 +98,110 @@
 
 .navbar-list {
   display: flex;
-  align-items: stretch;
   flex-direction: column;
-  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.navbar-link {
-  display: block;
-  padding: 13px 8px;
-  color: #4b5563;
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.navbar-list li + li {
+  border-top: 1px solid var(--color-border);
 }
 
-.navbar-list li + li {
-  border-top: 1px solid #f3f4f6;
+.navbar-link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: var(--space-2);
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 
 .navbar-link:hover {
-  color: #15803d;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
 }
 
-@media (min-width: 701px) {
-
-  .container {
-    width: min(100% - 40px, 1120px);
+/* ===== ვიწრო ტელეფონები ===== */
+@media (max-width: 413px) {
+  .header-container {
+    gap: 0.375rem;
+    padding-inline: var(--space-2);
   }
 
+  .site-logo {
+    gap: 0.375rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .site-logo-icon {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+
+  .header-cta {
+    padding: 0 var(--space-2);
+    font-size: 0.75rem;
+  }
+
+  .menu-toggle {
+    width: 2.5rem;
+  }
+}
+
+/* ===== დიდი ეკრანი ===== */
+@media (min-width: 1100px) {
   .header-container {
-    min-height: 68px;
-    gap: 24px;
+    min-height: 5.25rem;
+    gap: var(--space-4);
+  }
+
+  .site-logo {
+    gap: var(--space-3);
+    font-size: var(--font-size-lg);
+  }
+
+  .site-logo-icon {
+    width: 3.75rem;
+    height: 3.75rem;
   }
 
   .menu-toggle {
     display: none;
   }
-  
-  .navbar {
+
+  .navbar,
+  .navbar.is-open {
     display: block;
     position: static;
+    order: 1;
+    max-height: none;
+    overflow: visible;
     padding: 0;
-    border: none;
-    background: transparent;
+    border: 0;
     box-shadow: none;
+    background: transparent;
   }
 
   .navbar-list {
-    align-items: center;
     flex-direction: row;
-    gap: 16px;
+    gap: var(--space-2);
+    white-space: nowrap;
   }
 
   .navbar-list li + li {
-    border: none;
+    border: 0;
   }
 
   .navbar-link {
-    display: inline-block;
-    padding: 0;
-    font-size: 0.82rem;
-  }
-}
-
-@media (min-width: 901px) {
-  .header-container {
-    min-height: 76px;
+    padding: var(--space-2) var(--space-1);
+    font-size: var(--font-size-sm);
   }
 
-  .navbar-list {
-    gap: 28px;
-  }
-
-  .navbar-link {
-    font-size: 0.9rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .header-cta {
+    order: 2;
+    padding: 0 var(--space-4);
   }
 }

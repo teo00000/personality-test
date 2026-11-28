@@ -1,23 +1,30 @@
-
+/* ===== 1. ცვლადები ===== */
 :root {
-  /* Colors — temporary grayscale palette */
-  --color-primary: #374151;
-  --color-primary-hover: #1f2937;
-  --color-text: #1f2937;
-  --color-text-muted: #6b7280;
-  --color-background: #ffffff;
-  --color-surface: #f9fafb;
-  --color-border: #e5e7eb;
-  --color-error: #b91c1c;
+  /* ფერები */
+  --color-primary: #5b45a0;        /* იისფერი: მთავარი */
+  --color-primary-hover: #48357f;
+  --color-primary-soft: #f0edf9;
+  --color-secondary: #2f7358;      /* მწვანე */
+  --color-secondary-hover: #245b45;
+  --color-accent: #8fd0ec;         /* ციისფერი: მცირე აქცენტი */
+  --color-background: #faf9fc;
+  --color-surface: #ffffff;
+  --color-text: #262335;
+  --color-text-muted: #5f5b70;
+  --color-border: #e4e1ec;
+  --color-border-strong: #858096;  /* ფორმის ველებისთვის */
+  --color-success: #2f7358;
+  --color-warning: #855400;
+  --color-error: #b3261e;
 
-  /* Typography */
+  /* ტექსტი */
   --font-family-base: "Noto Sans Georgian", sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.75rem;
 
-  /* Spacing */
+  /* დაშორებები */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -25,50 +32,203 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
-  /* Shape and effects */
+  /* ფორმა და განლაგება */
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --shadow-card: 0 2px 8px rgb(0 0 0 / 8%);
-
-  /* Layout */
+  --shadow-card: 0 2px 10px rgb(38 35 53 / 6%);
   --container-width: 72rem;
   --page-gutter: 1rem;
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-base);
-  color: var(--color-text);
-  background: var(--color-background);
-}
-
+/* ===== 2. საბაზო სტილები ===== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-
-html {
-  font-size: 16px;
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-background);
 }
 
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-4);
+  line-height: 1.3;
+}
+
+h1 { font-size: var(--font-size-xl); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: var(--font-size-lg); }
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== 3. ფორმები ===== */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+label {
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--color-secondary);
+}
+
+/* კლავიატურით ნავიგაციისას ჩანს, სად ხარ */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===== 4. განლაგება და ბარათი ===== */
 .container {
-  width: min(100% - 2rem, 1200px);
+  max-width: var(--container-width);
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: var(--page-gutter);
 }
 
+.card {
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ===== 5. ღილაკები ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+.btn-primary:hover {
+  color: #ffffff;
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  color: #ffffff;
+  background: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  color: #ffffff;
+  background: var(--color-secondary-hover);
+}
+
+.btn-outline {
+  color: var(--color-primary);
+  background: transparent;
+  border-color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: var(--color-primary-soft);
+}
+
+.btn:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-border);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* ===== 6. ტესტის პასუხები ===== */
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* მონიშნული პასუხი */
+.answer-option:has(input:checked) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+/* ===== 7. დიდი ეკრანი ===== */
 @media (min-width: 768px) {
-  .container {
-    padding-inline: 1.5rem;
+  :root {
+    --font-size-xl: 2.25rem;
+    --page-gutter: 1.5rem;
   }
 }
 
-@media (min-width: 1200px) {
-  .container {
-    padding-inline: 2rem;
+/* თუ მომხმარებელს ანიმაციები გამორთული აქვს */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
   }
 }
