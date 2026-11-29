@@ -17,9 +17,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/test/test').then((m) => m.Test),
   },
   {
+    path: 'mentor',
+    loadComponent: () => import('./pages/mentor/mentor').then((m) => m.Mentor),
+  },
+  {
     path: 'privacy-policy',
     title: 'Privacy Policy | Personality Test',
     loadComponent: () =>
       import('./pages/privacy-policy/privacy-policy').then((m) => m.PrivacyPolicy),
+  },
+  {
+    path: 'terms-and-conditions',
+    title: 'Terms and Conditions | Personality Test',
+    loadComponent: () =>
+      import('./pages/terms-and-conditions/terms-and-conditions').then((m) => m.TermsAndConditions),
   },
 ];
