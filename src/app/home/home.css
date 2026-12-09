@@ -8,7 +8,11 @@
   padding: 3.5rem 0 4rem;
   text-align: center;
   background:
-    radial-gradient(ellipse at 85% 10%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 45%),
+    radial-gradient(
+      ellipse at 85% 10%,
+      color-mix(in srgb, var(--color-accent) 30%, transparent),
+      transparent 45%
+    ),
     linear-gradient(135deg, var(--color-primary-soft), var(--color-surface) 65%);
 }
 
@@ -25,41 +29,80 @@
   color: var(--color-text-muted);
 }
 
+/* ===== Mobile-first: საბაზო სტილები = მობილური (320px+) ===== */
 .hero-price {
+  --price-size: 3.5rem;
+  --currency-size: 1.5rem;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: var(--space-8) auto var(--space-6);
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 22rem;
+  margin: 1.5rem auto 1rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+
+  background: linear-gradient(160deg, #fdf8f4 0%, #fdece2 100%);
+  border-radius: 24px;
 }
 
 .price-label {
-  color: var(--color-secondary);
-  font-size: var(--font-size-sm);
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  background: #fff;
+  color: #d9622b;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  box-shadow: 0 2px 8px rgba(217, 98, 43, 0.15);
 }
 
 .price-amount {
   display: flex;
   align-items: baseline;
-  gap: var(--space-1);
-  color: var(--color-primary);
-  line-height: 1.25;
+  justify-content: center;
+  gap: 0.2rem;
+  color: #b8481a;
+  line-height: 1.1;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ძველი ფასი ≈ 85% ახალი ფასის ზომის */
+.price-original {
+  margin-right: 0.75rem;
+  font-size: calc(var(--price-size) * 0.85);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #a8806a;
+  opacity: 0.75;
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-decoration-color: #e8845a;
+}
+
+.price-original + .price-currency {
+  display: none;
 }
 
 .price-number {
-  font-size: 3rem;
+  font-size: var(--price-size);
+  letter-spacing: -0.02em;
 }
 
 .price-currency {
-  font-size: 2rem;
+  font-size: var(--currency-size);
+  font-weight: 600;
 }
 
 .price-note {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  color: #8a6a58;
+  font-size: 0.875rem;
 }
 
 .hero-button {
@@ -223,7 +266,7 @@
 
 .faq__icon::before,
 .faq__icon::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   width: 0.625rem;
