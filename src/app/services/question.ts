@@ -1,7 +1,5 @@
 import { Injectable, signal } from '@angular/core';
 import { supabase } from '../core/supabase.client';
-import { environment } from '../../environments/environment';
-import { createClient } from '@supabase/supabase-js';
 
 export interface AnswerOption {
   id: number;

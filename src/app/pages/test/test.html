@@ -9,22 +9,12 @@
       </a>
 
       <div class="header-actions">
-        <button
-          class="exit-button"
-          type="button"
-          aria-label="ტესტის დატოვება"
-          routerLink="/"
-        >
+        <button class="exit-button" type="button" aria-label="ტესტის დატოვება" routerLink="/">
           ტესტის დატოვება
         </button>
 
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="მენიუს გახსნა"
-          aria-expanded="false"
-          aria-controls="test-navigation"
-        >
+        <button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false"
+          aria-controls="test-navigation">
           <span></span>
           <span></span>
           <span></span>
@@ -34,11 +24,7 @@
     </div>
 
     <!-- Hamburger navigation -->
-    <nav
-      class="test-navigation"
-      id="test-navigation"
-      aria-label="დამატებითი ნავიგაცია"
-    >
+    <nav class="test-navigation" id="test-navigation" aria-label="დამატებითი ნავიგაცია">
       <a routerLink="/">მთავარი გვერდი</a>
       <a routerLink="/mentor">მენტორის შესახებ</a>
       <a routerLink="/privacy-policy">კონფიდენციალურობის პოლიტიკა</a>
@@ -49,25 +35,19 @@
 
   <!-- Main content -->
   <main class="test-main">
-  <section class="test-container">
-    @if (isLoading()) {
+    <section class="test-container">
+      @if (isLoading()) {
       <p role="status">კითხვები იტვირთება...</p>
-    } @else if (hasError()) {
+      } @else if (hasError()) {
       <p role="alert">კითხვები ვერ ჩაიტვირთა. სცადეთ გვერდის განახლება.</p>
-    } @else if (currentQuestion(); as question) {
+      } @else if (currentQuestion(); as question) {
       <div class="progress-section">
         <div class="progress-info">
           <span>კითხვა {{ currentIndex() + 1 }} / {{ questions().length }}</span>
           <span>{{ progress() }}%</span>
         </div>
-        <div
-          class="progress-track"
-          role="progressbar"
-          aria-label="ტესტის მიმდინარეობა"
-          [attr.aria-valuenow]="progress()"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
+        <div class="progress-track" role="progressbar" aria-label="ტესტის მიმდინარეობა"
+          [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
           <div class="progress-fill" [style.width.%]="progress()"></div>
         </div>
       </div>
@@ -80,41 +60,34 @@
 
         <div class="answers-list">
           @for (option of question.answer_options; track option.id) {
-            <label class="answer-option">
-              <input
-                type="radio"
-                [name]="'question-' + question.id"
-                [value]="option.id"
-                [checked]="selectedAnswers()[question.id] === option.id"
-                (change)="selectAnswer(question.id, option.id)"
-              />
-              <span class="radio-circle"></span>
-              <span class="answer-text">{{ option.text }}</span>
-            </label>
+          <label class="answer-option">
+            <input type="radio" [name]="'question-' + question.id" [value]="option.id"
+              [checked]="selectedAnswers()[question.id] === option.id" [disabled]="isSaving()"
+              (change)="selectAnswer(question.id, option.id)" />
+            <span class="radio-circle"></span>
+            <span class="answer-text">{{ option.text }}</span>
+          </label>
           }
         </div>
 
+        @if (saveError()) {
+        <p role="alert">
+          პასუხის შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.
+        </p>
+        }
+
         <div class="question-navigation">
-          <button
-            class="previous-button"
-            type="button"
-            [disabled]="currentIndex() === 0"
-            (click)="previous()"
-          >
+          <button class="previous-button" type="button" [disabled]="currentIndex() === 0 || isSaving()" (click)="previous()">
             წინა კითხვა
           </button>
-          <button
-            class="next-button"
-            type="button"
-            [disabled]="!selectedAnswers()[question.id] || currentIndex() === questions().length - 1"
-            (click)="next()"
-          >
+          <button class="next-button" type="button"
+            [disabled]="!selectedAnswers()[question.id] || currentIndex() === questions().length - 1 || isSaving()" (click)="next()">
             შემდეგი <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
-    }
-  </section>
-</main>
+      }
+    </section>
+  </main>
 
 </div>

@@ -1,0 +1,64 @@
+
+<section class="testimonials-section">
+
+  <div class="testimonials-container">
+
+    <div class="section-heading">
+      <span class="section-label">მათი გამოცდილება</span>
+      <h2>შეფასებები</h2>
+      <p>
+        გამოცდილება, შთაბეჭდილებები და ცვლილებები,
+        რომლებსაც ადამიანები საკუთარ გზაზე აღმოაჩენენ.
+      </p>
+    </div>
+
+    <div class="testimonials-carousel">
+
+  <button
+    class="arrow-button arrow-left"
+    type="button"
+    (click)="previous()"
+    [disabled]="currentIndex === 0"
+    aria-label="წინა შეფასებები">
+    &#8592;
+  </button>
+
+  <div class="testimonials-grid">
+
+    @for (testimonial of visibleTestimonials; track testimonial.id) {
+      <article class="testimonial-card">
+
+        <div class="quote-mark">“</div>
+
+        <p class="testimonial-text">
+          {{ testimonial.text }}
+        </p>
+
+        <div class="card-bottom">
+          <span class="card-line"></span>
+        </div>
+
+      </article>
+    }
+
+  </div>
+
+  <button
+    class="arrow-button arrow-right"
+    type="button"
+    (click)="next()"
+    [disabled]="currentIndex === maxIndex"
+    aria-label="შემდეგი შეფასებები">
+    &#8594;
+  </button>
+
+</div>
+
+    <div class="carousel-progress">
+      {{ currentIndex + 1 }}–{{ currentIndex + visibleTestimonials.length }}
+      / {{ testimonials.length }}
+    </div>
+
+  </div>
+
+</section>
