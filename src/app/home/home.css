@@ -17,6 +17,7 @@
   min-height: 100svh;
   overflow: hidden;
   background-color: rgb(9, 2, 9);
+  padding-bottom: 4rem;
 }
 
 .hero__media {
@@ -30,13 +31,13 @@
   height: 100%;
   object-fit: cover;
   object-position: 52% top;
-  transform: translateY(-10%); /* lifts the face above the text */
+  transform: translateY(5%); /* lifts the face above the text */
   margin-bottom: 2rem;
 }
 
 /* dark fade so the text stays readable */
 .hero__media::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, #000 18%, rgba(0, 0, 0, 0.75) 36%, transparent 58%);
@@ -50,7 +51,7 @@
 }
 
 .hero__title {
-  font-family: "Noto Serif Georgian", serif;
+  font-family: 'Noto Serif Georgian', serif;
   font-size: clamp(1.6rem, 7.5vw, 2.25rem);
   font-weight: 600;
   line-height: 1.3;
@@ -76,7 +77,9 @@
   font-weight: 800;
   font-size: large;
   text-decoration: none;
-  transition: background-color 0.25s, color 0.25s;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .hero__button:hover {
@@ -89,15 +92,75 @@
   outline-offset: 4px;
 }
 
-/* ===== საერთო სექციები ===== */
-.insights,
-.how-it-works,
+.insights {
+  position: relative;
+  z-index: 1;
+  margin-top: -2rem;
+  padding: 3rem 0 4rem;
+  scroll-margin-top: 5.5rem;
+  color: var(--color-text);
+  background: #ffffff;
+  border-radius: 2rem 2rem 0 0;
+}
+
+.insights .section-eyebrow {
+  color: var(--color-secondary);
+}
+
+.insights .section-description,
+.insight-card__description,
+.insights__note {
+  color: var(--color-text-muted);
+}
+
+.insights__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.insight-card {
+  --card-accent: var(--color-primary);
+  padding: var(--space-6);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--card-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.insight-card:nth-child(2) {
+  --card-accent: var(--color-secondary);
+}
+
+.insight-card:nth-child(3) {
+  --card-accent: #23789f; /* მუქი ciel, თეთრზე უკეთ იკითხება */
+}
+
+.insight-card__icon {
+  margin-bottom: var(--space-3);
+  color: var(--card-accent);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.insight-card__description {
+  margin: 0;
+}
+
+.insights__note {
+  max-width: 48rem;
+  margin: var(--space-8) auto 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
 .faq {
   padding: 4rem 0;
   scroll-margin-top: 5.5rem;
 }
 
-.insights,
 .faq {
   background: var(--color-surface);
 }
@@ -116,89 +179,136 @@
   font-weight: 700;
 }
 
-.section-description,
-.insight-card p,
-.how-it-works__card-text {
+.section-description {
   margin: 0;
   color: var(--color-text-muted);
 }
 
-/* ===== ბარათები ===== */
-.insights__grid,
-.how-it-works__steps {
+/* Mentor's approach */
+
+.approach {
+  padding: 4rem 0;
+  scroll-margin-top: 5.5rem;
+  background: var(--color-primary-soft);
+}
+
+.approach__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.approach__item {
+  counter-increment: step;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.approach__item::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--color-primary);
+  font-weight: 700;
+}
+
+.approach__item:nth-child(2)::before {
+  background: var(--color-secondary);
+}
+
+.approach__item:nth-child(3)::before {
+  color: var(--color-text);
+  background: var(--color-accent);
+}
+
+.approach__title {
+  margin-bottom: var(--space-2);
+}
+
+.approach__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Programs */
+
+.programs {
+  padding: 4rem 0;
+  scroll-margin-top: 5.5rem;
+  background: var(--color-surface);
+}
+
+.programs__grid {
   display: grid;
   gap: var(--space-4);
 }
 
-.insight-card__icon,
-.how-it-works__icon {
+.program-card {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  margin-bottom: var(--space-4);
-  border-radius: var(--radius-md);
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-  font-weight: 700;
-}
-
-.how-it-works__card {
-  position: relative;
-}
-
-.how-it-works__number {
-  position: absolute;
-  top: var(--space-6);
-  right: var(--space-6);
-  color: var(--color-text-muted);
-  font-weight: 700;
-}
-
-.how-it-works__icon svg {
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
-.how-it-works__icon--green {
-  color: var(--color-secondary);
-  background: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
-}
-
-.how-it-works__icon--blue {
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-accent) 35%, var(--color-surface));
-}
-
-/* ===== შენიშვნები ===== */
-.insights__note,
-.how-it-works__note {
-  max-width: 48rem;
-  margin: var(--space-6) auto 0;
-  padding: var(--space-4);
-  color: var(--color-text-muted);
-  background: var(--color-primary-soft);
-  border-radius: var(--radius-md);
-}
-
-.insights__note {
-  font-size: var(--font-size-sm);
-}
-
-.how-it-works__note {
-  display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3);
 }
 
-.how-it-works__note p {
-  margin: 0;
-}
-
-.how-it-works__note-mark,
-.how-it-works__note strong {
+.program-card__meta {
+  margin-bottom: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
   color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.program-card__text {
+  color: var(--color-text-muted);
+}
+
+.program-card .btn {
+  width: 100%;
+  margin-top: auto; /* ღილაკები ერთ ხაზზე სწორდება */
+  text-align: center;
+}
+
+/* Meet the Mentor */
+
+.mentor {
+  padding: 4rem 0;
+  background: var(--color-primary-soft);
+}
+
+.mentor__layout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.mentor__photo {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.mentor__role {
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.mentor__facts {
+  margin: 0 0 var(--space-6);
+  padding-left: var(--space-6);
 }
 
 /* ===== FAQ ===== */
@@ -303,6 +413,13 @@
     inset: auto;
     grid-column: 2;
     grid-row: 1;
+    background: linear-gradient(
+      to top,
+      #000 10%,
+      rgba(0, 0, 0, 0.85) 30%,
+      rgba(0, 0, 0, 0.4) 48%,
+      transparent 68%
+    );
   }
 
   .hero__media img {
@@ -334,8 +451,10 @@
     margin-left: 0;
   }
 
-  .insights,
-  .how-it-works,
+  .approach__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
   .faq {
     padding: 5.5rem 0;
   }
@@ -344,10 +463,21 @@
     font-size: var(--font-size-xl);
   }
 
-  .insights__grid,
-  .how-it-works__steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-6);
+  .insights {
+    padding-top: 4rem;
+    border-radius: 3rem 3rem 0 0;
+  }
+
+  .insights__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .programs__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mentor__layout {
+    grid-template-columns: 2fr 3fr;
   }
 }
 
@@ -362,6 +492,16 @@
 
   .hero__media {
     align-self: top;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      #000 10%,
+      rgba(0, 0, 0, 0.85) 30%,
+      rgba(0, 0, 0, 0.4) 48%,
+      transparent 68%
+    );
   }
 
   .hero__media img {
