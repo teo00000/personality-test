@@ -1,0 +1,115 @@
+.hero {
+  padding: 3.5rem 0 4rem;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      color-mix(in srgb, var(--color-accent) 30%, transparent),
+      transparent 45%
+    ),
+    linear-gradient(135deg, var(--color-primary-soft), var(--color-surface) 65%);
+}
+
+.hero-content {
+  max-width: 53rem;
+}
+
+.hero-title {
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  line-height: 1.6;
+}
+
+.hero-text {
+  color: var(--color-text-muted);
+}
+
+/* ===== Mobile-first: საბაზო სტილები = მობილური (320px+) ===== */
+.hero-price {
+  --price-size: 3.5rem;
+  --currency-size: 1.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 22rem;
+  margin: 1.5rem auto 1rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+
+  background: linear-gradient(160deg, #fdf8f4 0%, #fdece2 100%);
+  border-radius: 24px;
+}
+
+.price-label {
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  background: #fff;
+  color: #d9622b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  box-shadow: 0 2px 8px rgba(217, 98, 43, 0.15);
+}
+
+.price-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem;
+  color: #b8481a;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ძველი ფასი ≈ 85% ახალი ფასის ზომის */
+.price-original {
+  margin-right: 0.75rem;
+  font-size: calc(var(--price-size) * 0.85);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #a8806a;
+  opacity: 0.75;
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-decoration-color: #e8845a;
+}
+
+.price-original + .price-currency {
+  display: none;
+}
+
+.price-number {
+  font-size: var(--price-size);
+  letter-spacing: -0.02em;
+}
+
+.price-currency {
+  font-size: var(--currency-size);
+  font-weight: 600;
+}
+
+.price-note {
+  color: #8a6a58;
+  font-size: 0.875rem;
+}
+
+.hero-button {
+  width: 100%;
+  max-width: 21rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 5.5rem 0 6rem;
+  }
+
+  .hero-button {
+    width: auto;
+  }
+}

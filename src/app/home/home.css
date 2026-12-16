@@ -1,113 +1,92 @@
 :host {
   display: block;
   overflow-wrap: break-word;
-}
-
-/* ===== Hero: მობილური ===== */
-.hero {
-  padding: 3.5rem 0 4rem;
-  text-align: center;
-  background:
-    radial-gradient(
-      ellipse at 85% 10%,
-      color-mix(in srgb, var(--color-accent) 30%, transparent),
-      transparent 45%
-    ),
-    linear-gradient(135deg, var(--color-primary-soft), var(--color-surface) 65%);
+  background-color: rgb(9, 2, 9);
 }
 
 .hero-content {
-  max-width: 53rem;
+  max-width: 600px;
 }
 
-.hero-title {
-  font-size: clamp(1.3rem, 5vw, 2rem);
-  line-height: 1.6;
-}
-
-.hero-text {
-  color: var(--color-text-muted);
-}
-
-/* ===== Mobile-first: საბაზო სტილები = მობილური (320px+) ===== */
-.hero-price {
-  --price-size: 3.5rem;
-  --currency-size: 1.5rem;
-
+.hero {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  box-sizing: border-box;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: rgb(9, 2, 9);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__media img {
+  display: block;
   width: 100%;
-  max-width: 22rem;
-  margin: 1.5rem auto 1rem;
-  padding: 1.5rem 1.25rem;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% top;
+  transform: translateY(-10%); /* lifts the face above the text */
+  margin-bottom: 2rem;
+}
+
+/* dark fade so the text stays readable */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000 18%, rgba(0, 0, 0, 0.75) 36%, transparent 58%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px 36px;
   text-align: center;
-
-  background: linear-gradient(160deg, #fdf8f4 0%, #fdece2 100%);
-  border-radius: 24px;
 }
 
-.price-label {
-  max-width: 100%;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  background: #fff;
-  color: #d9622b;
-  font-size: 0.875rem;
+.hero__title {
+  font-family: "Noto Serif Georgian", serif;
+  font-size: clamp(1.6rem, 7.5vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   text-wrap: balance;
-  box-shadow: 0 2px 8px rgba(217, 98, 43, 0.15);
+  color: white;
 }
 
-.price-amount {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.2rem;
-  color: #b8481a;
-  line-height: 1.1;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.hero__subtitle {
+  max-width: 34rem;
+  margin: 14px auto 0;
+  color: white;
+  font-size: 1.5rem;
+  line-height: 1.7;
 }
 
-/* ძველი ფასი ≈ 85% ახალი ფასის ზომის */
-.price-original {
-  margin-right: 0.75rem;
-  font-size: calc(var(--price-size) * 0.85);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #a8806a;
-  opacity: 0.75;
-  text-decoration: line-through;
-  text-decoration-thickness: 3px;
-  text-decoration-color: #e8845a;
+.hero__button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 35px;
+  border-radius: 50px;
+  background: white;
+  color: rgb(9, 2, 9);
+  font-weight: 800;
+  font-size: large;
+  text-decoration: none;
+  transition: background-color 0.25s, color 0.25s;
 }
 
-.price-original + .price-currency {
-  display: none;
+.hero__button:hover {
+  background: rgb(216, 215, 215);
+  color: rgb(9, 2, 9);
 }
 
-.price-number {
-  font-size: var(--price-size);
-  letter-spacing: -0.02em;
-}
-
-.price-currency {
-  font-size: var(--currency-size);
-  font-weight: 600;
-}
-
-.price-note {
-  color: #8a6a58;
-  font-size: 0.875rem;
-}
-
-.hero-button {
-  width: 100%;
-  max-width: 21rem;
+.hero__button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 /* ===== საერთო სექციები ===== */
@@ -314,11 +293,45 @@
 /* ===== ტაბლეტი ===== */
 @media (min-width: 768px) {
   .hero {
-    padding: 5.5rem 0 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
   }
 
-  .hero-button {
-    width: auto;
+  .hero__media {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hero__media img {
+    height: min(100vh, 760px);
+    object-position: 52% center;
+    transform: none;
+  }
+
+  /* soft edges so the cropped photo melts into the black */
+  .hero__media::after {
+    background:
+      linear-gradient(to right, #000, transparent 30%),
+      linear-gradient(to top, #000, transparent 20%),
+      linear-gradient(to bottom, #000, transparent 20%);
+  }
+
+  .hero__content {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 40px 0 40px 32px;
+    text-align: left;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    margin-left: 0;
   }
 
   .insights,
@@ -335,6 +348,51 @@
   .how-it-works__steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    column-gap: 24px;
+  }
+
+  .hero__media {
+    align-self: top;
+  }
+
+  .hero__media img {
+    height: auto;
+    max-height: 100vh;
+    object-fit: contain;
+    /* object-position: right top; */
+  }
+
+  .hero__media::after {
+    display: none;
+  }
+
+  .hero__content {
+    padding: 64px 0 64px 64px;
+    align-self: self-end;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 3.8vw, 3.5rem);
+  }
+
+  .hero__subtitle {
+    margin-top: 24px;
+    font-size: 1.4rem;
+  }
+
+  .hero__button {
+    margin-top: 36px;
+    padding: 16px 52px;
+    font-size: 1.05rem;
   }
 }
 

@@ -1,6 +1,13 @@
 /* ===== 1. ცვლადები ===== */
 :root {
   /* ფერები */
+  --color-dark-bg: #08070d;
+  --color-dark-surface: #15131f;
+  --color-dark-text: #f4f2fa;
+  --color-dark-text-muted: #bcb8cc;
+  --color-dark-border: rgb(255 255 255 / 10%);
+  --color-primary-light: #b3a1ee;
+  --color-secondary-light: #5fbf97;
   --color-primary: #5b45a0;        /* იისფერი: მთავარი */
   --color-primary-hover: #48357f;
   --color-primary-soft: #f0edf9;
