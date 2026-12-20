@@ -1,0 +1,338 @@
+/* ===== საბაზო (mobile first) ===== */
+.programs-page {
+  --section-space: var(--space-8);
+}
+
+.programs-page > section {
+  padding-block: var(--section-space);
+}
+
+/* ფერთა თემები: ყოველი პროგრამა თავის ფერს იღებს */
+.theme-purple {
+  --theme: var(--color-primary);
+  --theme-soft: var(--color-primary-soft);
+  --theme-on: #ffffff;
+}
+
+.theme-green {
+  --theme: var(--color-secondary);
+  --theme-soft: #e8f3ee;
+  --theme-on: #ffffff;
+}
+
+.theme-ciel {
+  --theme: var(--color-accent);
+  --theme-soft: #eaf6fb;
+  --theme-on: var(--color-text);   /* ღია ფონზე ბნელი ტექსტი */
+}
+
+/* ღილაკები გვერდისთვის */
+.programs-page .btn {
+  width: 100%;
+  gap: var(--space-2);
+}
+
+.btn-accent {
+  color: var(--color-text);
+  background: var(--color-accent);
+}
+
+.btn-accent:hover {
+  color: var(--color-text);
+  background: #77c2e4;
+}
+
+.btn-light {
+  color: var(--color-dark-bg);
+  background: var(--color-dark-text);
+}
+
+.btn-light:hover {
+  color: var(--color-dark-bg);
+  background: var(--color-primary-light);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.bullet-list {
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.bullet-list li {
+  position: relative;
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-6);
+}
+
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: var(--space-2);
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--theme, var(--color-primary));
+  border-radius: 50%;
+}
+
+/* ===== ჰერო და ფინალური CTA (მუქი) ===== */
+.programs-hero,
+.programs-final {
+  color: var(--color-dark-text);
+  background:
+    radial-gradient(circle at 85% 0%, rgb(91 69 160 / 45%), transparent 55%),
+    var(--color-dark-bg);
+}
+
+.programs-hero .eyebrow,
+.programs-final .eyebrow {
+  color: var(--color-primary-light);
+}
+
+.programs-hero p,
+.programs-final p {
+  color: var(--color-dark-text-muted);
+}
+
+.programs-hero h1 span {
+  display: block;
+  color: var(--color-primary-light);
+}
+
+.programs-hero__content,
+.programs-final__content {
+  max-width: 40rem;
+}
+
+/* ===== მიმოხილვა ===== */
+.programs-section-heading {
+  max-width: 40rem;
+  margin-bottom: var(--space-8);
+}
+
+.programs-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border-top: 4px solid var(--theme);
+}
+
+.offer-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.offer-card__number {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-weight: 700;
+  color: var(--theme-on);
+  background: var(--theme);
+  border-radius: 50%;
+}
+
+.offer-card__tag {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  background: var(--theme-soft);
+  border-radius: var(--radius-lg);
+}
+
+.offer-card__content {
+  flex: 1;
+}
+
+/* ===== დეტალური სექციები ===== */
+.program-detail--alt {
+  background: var(--color-surface);
+}
+
+.program-detail__layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.program-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  background: var(--theme-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.program-visual__number {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.program-visual__label {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+.program-visual__label::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin: var(--space-3) auto 0;
+  background: var(--theme);
+  border-radius: var(--radius-sm);
+}
+
+.program-detail__content h3 {
+  margin-top: var(--space-6);
+}
+
+/* ნაბიჯები */
+.detail-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.detail-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.detail-step p {
+  margin: 0;
+}
+
+.detail-step__number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-weight: 700;
+  color: var(--theme-on);
+  background: var(--theme);
+  border-radius: 50%;
+}
+
+/* თემები */
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.topic-item {
+  padding: var(--space-3) var(--space-4);
+  font-weight: 500;
+  background: var(--theme-soft);
+  border-radius: var(--radius-md);
+}
+
+.program-detail__note {
+  padding-left: var(--space-4);
+  border-left: 4px solid var(--theme);
+}
+
+/* ===== ფინალური CTA ===== */
+.programs-final {
+  text-align: center;
+}
+
+.programs-final__content {
+  margin-inline: auto;
+}
+
+/* ===== 768px+ ===== */
+@media (min-width: 768px) {
+  .programs-page {
+    --section-space: calc(var(--space-8) * 2);
+  }
+
+  .programs-page .btn {
+    width: auto;
+  }
+
+  .offer-card .btn {
+    width: 100%;
+  }
+
+  .programs-section-heading {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .detail-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .detail-step {
+    flex-direction: column;
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .program-visual {
+    padding-block: calc(var(--space-8) * 1.5);
+  }
+
+  .program-visual__number {
+    font-size: 5rem;
+  }
+}
+
+/* ===== 1024px+ ===== */
+@media (min-width: 1024px) {
+  .programs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .program-detail__layout {
+    grid-template-columns: 1fr 1.6fr;
+    gap: calc(var(--space-8) * 2);
+  }
+
+  .program-detail--reverse .program-visual {
+    order: 2;
+  }
+
+  .program-visual {
+    min-height: 20rem;
+  }
+}

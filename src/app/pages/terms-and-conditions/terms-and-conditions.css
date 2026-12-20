@@ -1,85 +1,75 @@
-
-/* ===== Terms page ===== */
-
+/* ===== Terms (mobile first) ===== */
 .terms-page {
   padding-block: var(--space-8);
 }
 
-.terms-container {
-  max-width: 850px;
-}
-
-/* ===== Header ===== */
-
 .terms-header {
   margin-bottom: var(--space-8);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.terms-label {
-  display: inline-block;
-  margin-bottom: var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-}
-
-.terms-header h1 {
-  margin-bottom: var(--space-3);
-  color: var(--color-text);
 }
 
 .terms-intro {
-  max-width: 650px;
+  max-width: 40rem;
   color: var(--color-text-muted);
 }
 
 .terms-updated {
-  margin-bottom: 0;
+  margin: 0;
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+}
+
+.terms-layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ===== სარჩევი ===== */
+.terms-toc__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-base);
+  color: var(--color-primary);
+}
+
+.terms-toc__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-6);
   font-size: var(--font-size-sm);
 }
 
-/* ===== Content ===== */
-
-.terms-content {
-  padding: var(--space-8);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+.terms-toc__list a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  text-decoration: none;
 }
 
+.terms-toc__list a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ტექსტი ===== */
 .terms-section {
-  margin-bottom: var(--space-8);
+  scroll-margin-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .terms-section:last-child {
   margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .terms-section h2 {
-  margin-bottom: var(--space-4);
-  padding-bottom: var(--space-3);
+  font-size: var(--font-size-lg);
   color: var(--color-primary);
-  border-bottom: 1px solid var(--color-border);
-  font-size: 1.25rem;
 }
 
 .terms-section h3 {
   margin-top: var(--space-6);
-  margin-bottom: var(--space-3);
-  color: var(--color-text);
   font-size: var(--font-size-base);
-}
-
-.terms-section p {
-  color: var(--color-text);
-  line-height: 1.85;
 }
 
 .terms-section ul {
@@ -89,106 +79,160 @@
 
 .terms-section li {
   margin-bottom: var(--space-2);
-  padding-left: var(--space-1);
-  line-height: 1.8;
 }
 
-.terms-section strong {
-  font-weight: 700;
+.terms-section li::marker {
+  color: var(--color-primary);
 }
 
-/* ===== Data table ===== */
+/* ჯერ შესავსები ადგილები: წაშალე გაშვების წინ */
+.terms-fill {
+  padding: 0 var(--space-1);
+  color: var(--color-warning);
+  background: #fff3d6;
+  border-radius: var(--radius-sm);
+}
 
+/* ===== ცხრილი: მობილურზე ბარათები ===== */
 .terms-table-wrapper {
-  width: 100%;
-  margin-block: var(--space-4);
-  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+
+.terms-table,
+.terms-table tbody,
+.terms-table tr,
+.terms-table td {
+  display: block;
+}
+
+.terms-table thead {
+  /* ვიზუალურად დამალულია, ეკრანის მკითხველისთვის რჩება */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.terms-table tr {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-background);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
 
-.terms-table {
-  width: 100%;
-  min-width: 580px;
-  border-collapse: collapse;
+.terms-table td {
+  padding-block: var(--space-1);
+}
+
+.terms-table td::before {
+  content: attr(data-label);
+  display: block;
   font-size: var(--font-size-sm);
-}
-
-.terms-table th,
-.terms-table td {
-  padding: var(--space-3) var(--space-4);
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.terms-table th {
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
   font-weight: 600;
+  color: var(--color-text-muted);
 }
-
-.terms-table td {
-  line-height: 1.7;
-}
-
-.terms-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-/* ===== Footer ===== */
 
 .terms-footer {
-  margin-top: var(--space-6);
-  text-align: center;
+  margin-top: var(--space-8);
 }
 
-.terms-back-link {
-  display: inline-block;
-  padding: var(--space-2) var(--space-3);
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: var(--radius-sm);
+.terms-footer .btn {
+  width: 100%;
 }
 
-.terms-back-link:hover {
-  color: var(--color-primary-hover);
-  background: var(--color-primary-soft);
-}
-
-/* ===== Responsive ===== */
-
-@media (max-width: 700px) {
+/* ===== 768px+ ===== */
+@media (min-width: 768px) {
   .terms-page {
-    padding-block: var(--space-6);
+    padding-block: calc(var(--space-8) * 2);
+  }
+
+  .terms-toc__list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-8);
   }
 
   .terms-content {
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
+    padding: var(--space-8);
   }
 
-  .terms-header {
-    margin-bottom: var(--space-6);
+  .terms-table-wrapper {
+    overflow-x: auto;
   }
 
-  .terms-section {
-    margin-bottom: var(--space-6);
-  }
-
-  .terms-section h2 {
-    font-size: 1.125rem;
-  }
-
-  .terms-section p,
-  .terms-section li {
+  .terms-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
     font-size: var(--font-size-sm);
+  }
+
+  .terms-table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    display: table-header-group;
+  }
+
+  .terms-table tbody {
+    display: table-row-group;
+  }
+
+  .terms-table tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .terms-table th,
+  .terms-table td {
+    display: table-cell;
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .terms-table th {
+    background: var(--color-primary-soft);
+  }
+
+  .terms-table td::before {
+    display: none;
+  }
+
+  .terms-footer .btn {
+    width: auto;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .terms-back-link {
-    transition: none;
+/* ===== 1024px+ ===== */
+@media (min-width: 1024px) {
+  .terms-layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  /* სარჩევი ეკრანზე რჩება კითხვისას */
+  .terms-toc {
+    position: sticky;
+    top: var(--space-6);
+    max-height: calc(100vh - var(--space-8) * 2);
+    overflow-y: auto;
+  }
+
+  .terms-toc__list {
+    grid-template-columns: 1fr;
+  }
+
+  .terms-content {
+    padding: calc(var(--space-8) * 1.5);
   }
 }

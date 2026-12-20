@@ -3,8 +3,8 @@
 <section class="hero">
   <div class="hero__content">
     <h1 class="hero__title">შეცვლილი ხედვა ახალი შესაძლებლობების დასაწყისია</h1>
-    <h2>განვიათარება კითხვებზე პასუხით იწყება</h2>
-    <p class="hero__subtitle">შენ ხარ უნიკალური</p>
+    <h2 class="hero__subtitle">განვიათარება კითხვებზე პასუხით იწყება</h2>
+    <p class="hero__phrase">შენ ხარ უნიკალური</p>
     <a href="#" class="hero__button">გამომყევი</a>
   </div>
 
@@ -172,125 +172,209 @@
   </div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="container">
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="container faq__layout">
 
-    <header class="faq__header section-intro">
-      <span class="section-eyebrow">ხშირად დასმული კითხვები</span>
-
-      <h2 class="section-title">
-        გაინტერესებს რამე?
-      </h2>
-
-      <p class="section-description">
-        აქ იპოვი პასუხებს ყველაზე გავრცელებულ კითხვებზე
-        ტესტის შესახებ.
+    <header class="faq__header">
+      <span class="eyebrow">ხშირად დასმული კითხვები</span>
+      <h2 id="faq-title">გაინტერესებს რამე?</h2>
+      <p>
+        აქ იპოვი პასუხებს კითხვებზე ტესტის, პირადი სესიისა და
+        ერთთვიანი პროგრამის შესახებ.
       </p>
-    </header>
-
-    <div class="faq__list">
-
-      <details class="faq__item">
-        <summary class="faq__question">
-          <span>რა არის ეს ტესტი და რაში დამეხმარება?</span>
-          <span class="faq__icon" aria-hidden="true"></span>
-        </summary>
-
-        <div class="faq__answer">
-          <p>
-            ტესტი დაგეხმარება, უკეთ დაინახო შენი პიროვნული
-            თავისებურებები, ძლიერი მხარეები და ის მიმართულებები,
-            რომლებზეც მუშაობა შეგიძლია.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">
-          <span>რამდენი დრო დამჭირდება ტესტის გასავლელად?</span>
-          <span class="faq__icon" aria-hidden="true"></span>
-        </summary>
-
-        <div class="faq__answer">
-          <p>
-            ტესტი 52 კითხვისგან შედგება. დრო შენზეა დამოკიდებული.
-            კითხვებს მშვიდად გაეცანი და თითოეულზე აირჩიე
-            პასუხი, რომელიც ყველაზე მეტად გგავს.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">
-          <span>როგორ ავირჩიო პასუხი?</span>
-          <span class="faq__icon" aria-hidden="true"></span>
-        </summary>
-
-        <div class="faq__answer">
-          <p>
-            თითოეულ კითხვას ხუთი შესაძლო პასუხი აქვს —
-            სრული უარყოფიდან სრულ თანხმობამდე.
-            აირჩიე ის ვარიანტი, რომელიც პირველივე
-            შეგრძნებით ყველაზე ახლოსაა შენთან.
-            ზედმეტი ფიქრი საჭირო არ არის.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">
-          <span>არსებობს სწორი ან არასწორი პასუხები?</span>
-          <span class="faq__icon" aria-hidden="true"></span>
-        </summary>
-
-        <div class="faq__answer">
-          <p>
-            ეს არ არის გამოცდა, ამიტომ მაღალი ან დაბალი
-            ქულის მიღებაზე არ იდარდო. მთავარია, უპასუხო
-            გულწრფელად და ისე, როგორც საკუთარ თავს ხედავ.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">
-          <span>რას მივიღებ ტესტის დასრულების შემდეგ?</span>
-          <span class="faq__icon" aria-hidden="true"></span>
-        </summary>
-
-        <div class="faq__answer">
-          <p>
-            დასრულების შემდეგ ეკრანზე ნახავ შენს შედეგებს
-            და პიროვნული თავისებურებების აღწერას.
-            ასევე შეძლებ შედეგების PDF ფორმატში შენახვას.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">
-          <span>შემიძლია ტესტის შეწყვეტა და მოგვიანებით გაგრძელება?</span>
-          <span class="faq__icon" aria-hidden="true"></span>
-        </summary>
-
-        <div class="faq__answer">
-          <p>
-            შეგიძლია შეაჩერო ტესტი და მოგვიანებით გააგრძელო
-            იმავე მოწყობილობიდან, რომელზეც დაიწყე.
-          </p>
-        </div>
-      </details>
-
-    </div>
-
-    <div class="faq__footer">
-      <p>კიდევ გაქვს კითხვები?</p>
-      <a class="faq__contact-link" routerLink="/" fragment="contact">
+      <a class="btn btn-outline faq__contact" routerLink="." fragment="contact">
         დაგვიკავშირდი
         <span aria-hidden="true">→</span>
       </a>
-    </div>
+    </header>
 
+    <div class="faq__groups">
+
+      <!-- 1. დასაწყისი -->
+      <section class="faq__group" aria-labelledby="faq-start">
+        <h3 class="faq__group-title" id="faq-start">საიდან დავიწყო?</h3>
+
+        <details class="faq__item" name="faq-start">
+          <summary class="faq__question">
+            <span>რომელი მიმართულება ავირჩიო?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              სამი გზა გაქვს: თვითშემეცნების ტესტი საკუთარი თავის უკეთ
+              გასაცნობად, პირადი სესია კონკრეტულ საკითხზე სამუშაოდ და
+              ერთთვიანი პროგრამა უფრო სტრუქტურირებული განვითარებისთვის.
+              თუ არ იცი, საიდან დაიწყო, დაიწყე ტესტით. ის ყველაზე
+              მარტივი პირველი ნაბიჯია. დეტალებს
+              <a routerLink="/programs">პროგრამების გვერდზე</a> ნახავ.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-start">
+          <summary class="faq__question">
+            <span>რატომ არის თვითშემეცნება განვითარების საფუძველი?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              საკუთარი თავის უკეთ გააზრება გეხმარება დაინახო შენი მიდგომები,
+              ძლიერი მხარეები და ის მიმართულებები, რომლებზეც შეგიძლია
+              იმუშაო. როცა იცი, როგორ აზროვნებ და როგორ ურთიერთობ
+              ადამიანებთან, გადაწყვეტილებების მიღება და შემდეგი ნაბიჯების
+              არჩევა უფრო ადვილია.
+            </p>
+          </div>
+        </details>
+      </section>
+
+
+      <!-- 2. ტესტი -->
+      <section class="faq__group" aria-labelledby="faq-test">
+        <h3 class="faq__group-title" id="faq-test">თვითშემეცნების ტესტი</h3>
+
+        <details class="faq__item" name="faq-test">
+          <summary class="faq__question">
+            <span>რას გავიგებ ტესტის შედეგად?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              ტესტი გაჩვენებს შენს აზროვნების სტილს, ურთიერთობის მანერას,
+              პიროვნულ თავისებურებებს და განვითარების მიმართულებებს. ეს
+              არის ინფორმაცია, რომელიც თვითშემეცნებისა და განვითარების
+              პროცესში დაგეხმარება.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-test">
+          <summary class="faq__question">
+            <span>რამდენ ხანს გრძელდება და როგორ ავირჩიო პასუხი?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              ტესტი 52 კითხვისგან შედგება და დრო ინდივიდუალურია. თითოეულ
+              კითხვას ხუთი შესაძლო პასუხი აქვს, სრული უარყოფიდან სრულ
+              თანხმობამდე. აირჩიე ის, რომელიც ყველაზე მეტად გამოხატავს
+              შენს თავს.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-test">
+          <summary class="faq__question">
+            <span>არსებობს სწორი ან არასწორი პასუხები?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              არა. ეს არ არის გამოცდა, ამიტომ ქულებზე ნუ ინერვიულებ.
+              მთავარია, უპასუხო გულწრფელად და ისე, როგორც საკუთარ თავს
+              ხედავ.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-test">
+          <summary class="faq__question">
+            <span>საჭიროა რეგისტრაცია? როგორ მივიღებ შედეგს?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              რეგისტრაცია აუცილებელი არ არის, ელფოსტის მითითება
+              სურვილისამებრია. ყველა კითხვაზე პასუხის შემდეგ გადახვალ
+              გადახდის ეტაპზე და გადახდის დასრულების შემდეგ მიიღებ
+              ინდივიდუალურ შედეგს სრულად.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-test">
+          <summary class="faq__question">
+            <span>შემიძლია ტესტის შეწყვეტა და მოგვიანებით გაგრძელება?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              დიახ, ტესტის ეტაპობრივად შევსება შეგიძლია. პროგრესი იმავე
+              ბრაუზერში შეინახება, ამიტომ გასაგრძელებლად იმავე ბრაუზერით
+              დაბრუნდი.
+            </p>
+          </div>
+        </details>
+      </section>
+
+
+      <!-- 3. სესია და პროგრამა -->
+      <section class="faq__group" aria-labelledby="faq-mentor">
+        <h3 class="faq__group-title" id="faq-mentor">პირადი სესია და პროგრამა</h3>
+
+        <details class="faq__item" name="faq-mentor">
+          <summary class="faq__question">
+            <span>რა ხდება პირად სესიაზე და ვისთვის არის ის?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              ეს არის 60-წუთიანი ინდივიდუალური შეხვედრა მენტორთან. ის
+              შესაფერისია, თუ გინდა კონკრეტული საკითხის განხილვა,
+              გადაწყვეტილების მიღების პროცესში ხარ ან პიროვნული თუ
+              პროფესიული განვითარების მიმართულების განსაზღვრა გსურს.
+              სესიის ბოლოს განსაზღვრავ შემდგომ ნაბიჯებს.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-mentor">
+          <summary class="faq__question">
+            <span>რას მოიცავს ერთთვიანი პროგრამა?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              ეს არის სასერტიფიკატო პროგრამა, რომელიც აერთიანებს
+              თვითშემეცნებას, რაციონალურ აზროვნებას, ურთიერთობებსა და
+              პირად საზღვრებს, ლიდერობასა და მართვას. პროგრამის
+              დასრულების შემდეგ გაიცემა სერტიფიკატი.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-mentor">
+          <summary class="faq__question">
+            <span>როგორ მოვითხოვო სესია ან დავრეგისტრირდე პროგრამაზე?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              შეავსე მოთხოვნის ფორმა <a routerLink="/contact">კონტაქტის
+              გვერდზე</a> და შენთან დაგვიკავშირდებით.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq-mentor">
+          <summary class="faq__question">
+            <span>ვინ არის ნათია ჩიქოვანი?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__answer">
+            <p>
+              ნათია ჩიქოვანი პიროვნული განვითარებისა და მართვის მენტორია,
+              მენეჯმენტის სფეროში 12-წლიანი გამოცდილებით. მისი საქმიანობის
+              მთავარი მიმართულებაა ადამიანების პროფესიული და პიროვნული
+              ზრდის ხელშეწყობა. უფრო ვრცლად
+              <a routerLink="/mentor">მენტორის გვერდზე</a> შეგიძლია
+              გაეცნო.
+            </p>
+          </div>
+        </details>
+      </section>
+
+    </div>
   </div>
 </section>
 

@@ -1,5 +1,5 @@
 <main class="container">
-  <section class="test-intro">
+  <section class="card test-intro">
 
     <header class="intro-header">
       <div class="intro-icon" aria-hidden="true">
@@ -11,7 +11,7 @@
       </div>
 
       <h1>მზად ხარ დასაწყებად?</h1>
-      <p>რამდენიმე წუთი დაუთმე საკუთარი თავის უკეთ გაცნობას.</p>
+      <p>დაუთმე დრო საკუთარი თავის უკეთ შესაცნობად.</p>
     </header>
 
     <div class="intro-stats">
@@ -21,49 +21,62 @@
       </div>
 
       <div class="stat">
-        <span class="stat-label">სავარაუდო დრო</span>
-        <span class="stat-number">ინდივიდუალურია</span>
+        <span class="stat-number">1</span>
+        <span class="stat-label">ინდივიდუალური შედეგი</span>
       </div>
     </div>
 
-    <section class="instructions">
-      <h2>ტესტის შევსებისას გახსოვდეს:</h2>
+    <section class="instructions" aria-labelledby="instructions-title">
+      <h2 id="instructions-title">რა უნდა გაითვალისწინო?</h2>
 
-      <div class="instruction">
-        <span class="check-icon" aria-hidden="true">✓</span>
-        <p><strong>უპასუხე გულწრფელად</strong> — აირჩიე ის, რაც რეალურად გახასიათებს.</p>
-      </div>
+      <ul class="instruction-list">
+        <li class="instruction">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <p>
+            <strong>უპასუხე გულწრფელად</strong> — აირჩიე ის პასუხი,
+            რომელიც ყველაზე მეტად გამოხატავს შენს თავს.
+          </p>
+        </li>
 
-      <div class="instruction">
-        <span class="check-icon" aria-hidden="true">✓</span>
-        <p><strong>ნუ იფიქრებ ზედმეტად</strong> — მონიშნე პირველი ბუნებრივი პასუხი.</p>
-      </div>
+        <li class="instruction">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <p><strong>სწორი ან არასწორი პასუხები არ არსებობს.</strong></p>
+        </li>
 
-      <div class="instruction">
-        <span class="check-icon" aria-hidden="true">✓</span>
-        <p><strong>სწორი ან არასწორი პასუხები არ არსებობს.</strong></p>
-      </div>
+        <li class="instruction">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <p>
+            <strong>შეგიძლია ტესტი ეტაპობრივად შეავსო</strong> —
+            პროგრესი იმავე ბრაუზერში შეინახება.
+          </p>
+        </li>
+
+        <li class="instruction">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <p>
+            <strong>რეგისტრაცია აუცილებელი არ არის</strong> —
+            ელფოსტის მითითება სურვილისამებრია.
+          </p>
+        </li>
+      </ul>
     </section>
 
-
-    <div class="intro-footer">
-
+    <footer class="intro-footer">
       <p class="footer-note">
-        დასრულების შემდეგ ნახავ შენს შედეგებს და შეძლებ მათ PDF-ად ჩამოტვირთვას.
+        ყველა კითხვაზე პასუხის შემდეგ გადახდის ეტაპზე გადახვალ და
+        მიიღებ შენს ინდივიდუალურ შედეგს სრულად.
       </p>
 
       <div class="intro-actions">
-        <a class="back-button" routerLink="/">
-          <span aria-hidden="true">←</span>
-          მთავარ გვერდზე
+        <a class="btn btn-outline" routerLink="/">
+          <span aria-hidden="true">←</span>&nbsp;მთავარ გვერდზე
         </a>
 
-        <a class="start-button" routerLink="/test">
-          დავიწყოთ ტესტი
-          <span aria-hidden="true">→</span>
+        <a class="btn btn-primary" routerLink="/test">
+          დავიწყოთ ტესტი&nbsp;<span aria-hidden="true">→</span>
         </a>
       </div>
+    </footer>
 
-    </div>
   </section>
 </main>

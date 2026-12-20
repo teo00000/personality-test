@@ -6,7 +6,7 @@
       <span class="site-logo-text">NATIA CHIKOVANI</span>
     </a>
 
-    <a class="header-cta btn btn-primary" routerLink="/test-intro" (click)="closeMenu()">დაიწყე</a>
+    <a class="header-cta btn btn-primary" routerLink="/programs" (click)="closeMenu()">დაიწყე</a>
 
     <button class="menu-toggle" type="button" aria-controls="primary-navigation"
       [attr.aria-label]="isMenuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'" [attr.aria-expanded]="isMenuOpen"
@@ -22,9 +22,9 @@
 
     <nav id="primary-navigation" class="navbar" [class.is-open]="isMenuOpen" aria-label="მთავარი ნავიგაცია">
       <ul class="navbar-list">
-        <li><a class="navbar-link" routerLink="/" fragment="about" (click)="closeMenu()">ტესტის შესახებ</a></li>
-        <li><a class="navbar-link" routerLink="/" fragment="how-it-works" (click)="closeMenu()">როგორ მუშაობს</a></li>
         <li><a class="navbar-link" routerLink="/mentor" fragment="mentor" (click)="closeMenu()">მენტორის შესახებ</a></li>
+        <li><a class="navbar-link" routerLink="/programs" >პროგრამები</a></li>
+        <li><a class="navbar-link" routerLink="/" fragment="how-it-works" (click)="closeMenu()">როგორ მუშაობს</a></li>
         <li><a class="navbar-link" routerLink="/" fragment="faq" (click)="closeMenu()">ხშირად დასმული კითხვები</a></li>
       </ul>
     </nav>

@@ -32,4 +32,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/terms-and-conditions/terms-and-conditions').then((m) => m.TermsAndConditions),
   },
+  {
+    path: 'programs',
+    title: 'პროგრამები | Programs',
+    loadComponent: () => 
+      import('./pages/programs/programs').then((m) => m.Programs),
+  },
 ];
