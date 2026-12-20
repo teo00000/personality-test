@@ -30,8 +30,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 20% bottom;
-  transform: translateY(5%); /* lifts the face above the text */
   margin-bottom: 2rem;
 }
 
