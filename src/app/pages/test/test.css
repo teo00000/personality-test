@@ -297,6 +297,9 @@
   background-color: #1f2937;
 }
 
+.completion-message {
+  margin-top: 2rem;
+}
 
 /* Tablet and desktop */
 

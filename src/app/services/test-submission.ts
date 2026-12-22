@@ -36,6 +36,15 @@ export class TestSubmissionService {
     if (error) throw error;
   }
 
+  async saveProgress(submissionId: string, questionPosition: number): Promise<void> {
+    const { error } = await supabase.rpc('save_test_progress', {
+      p_submission_id: submissionId,
+      p_question_position: questionPosition,
+    });
+
+    if (error) throw error;
+  }
+
   async getSavedAnswers(submissionId: string): Promise<SavedAnswer[]> {
     const { data, error } = await supabase.rpc('get_test_answers', {
       p_submission_id: submissionId,
@@ -44,5 +53,55 @@ export class TestSubmissionService {
     if (error) throw error;
 
     return (data ?? []) as SavedAnswer[];
+  }
+
+  async getSavedProgress(submissionId: string): Promise<number> {
+    const { data, error } = await supabase.rpc('get_test_progress', {
+      p_submission_id: submissionId,
+    });
+
+    if (error) throw error;
+
+    if (typeof data !== 'number') {
+      throw new Error('Could not retrieve saved test progress.');
+    }
+
+    return data;
+  }
+
+  async completeSubmission(submissionId: string): Promise<void> {
+    const { error } = await supabase.rpc('complete_test_submission', {
+      p_submission_id: submissionId,
+    });
+
+    if (error) throw error;
+  }
+
+  async generateResult(submissionId: string): Promise<string> {
+    const { data, error } = await supabase.rpc('generate_my_personality_result', {
+      p_submission_id: submissionId,
+    });
+
+    if (error) throw error;
+
+    if (typeof data !== 'string' || !data) {
+      throw new Error('Could not generate personality result.');
+    }
+
+    return data;
+  }
+
+  async getResult(submissionId: string): Promise<string> {
+    const { data, error } = await supabase.rpc('get_my_personality_result', {
+      p_submission_id: submissionId,
+    });
+
+    if (error) throw error;
+
+    if (typeof data !== 'string' || !data) {
+      throw new Error('Could not retrieve personality result.');
+    }
+
+    return data;
   }
 }
