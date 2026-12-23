@@ -13,8 +13,7 @@
           ტესტის დატოვება
         </button>
 
-        <button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false"
-          aria-controls="test-navigation">
+        <button class="menu-toggle" type="button" aria-label="მენიუს გახსნა" popovertarget="test-navigation">
           <span></span>
           <span></span>
           <span></span>
@@ -24,7 +23,7 @@
     </div>
 
     <!-- Hamburger navigation -->
-    <nav class="test-navigation" id="test-navigation" aria-label="დამატებითი ნავიგაცია">
+    <nav class="test-navigation" id="test-navigation" popover aria-label="დამატებითი ნავიგაცია">
       <a routerLink="/">მთავარი გვერდი</a>
       <a routerLink="/mentor">მენტორის შესახებ</a>
       <a routerLink="/privacy-policy">კონფიდენციალურობის პოლიტიკა</a>
@@ -52,30 +51,42 @@
         </div>
       </div>
 
-      <div class="question-section">
-        <h1 class="question-title">{{ question.text }}</h1>
+      <div class="question-body">
+        <h1 class="question-title" id="question-title">{{ question.text }}</h1>
         <p class="question-description">
           აირჩიეთ პასუხი, რომელიც ყველაზე მეტად შეესაბამება თქვენს პიროვნებას.
         </p>
 
-        <div class="answers-list">
+        <div class="answers-list" role="radiogroup" aria-labelledby="question-title">
           @for (option of question.answer_options; track option.id) {
           <label class="answer-option">
             <input type="radio" [name]="'question-' + question.id" [value]="option.id"
               [checked]="selectedAnswers()[question.id] === option.id" [disabled]="isSaving()"
               (change)="selectAnswer(question.id, option.id)" />
-            <span class="radio-circle"></span>
+            <span class="radio-box" aria-hidden="true"><span class="radio-circle"></span></span>
             <span class="answer-text">{{ option.text }}</span>
           </label>
           }
         </div>
 
-        @if (saveError()) {
-        <p role="alert">
-          პასუხის შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.
-        </p>
+        @if (isCompleted()) {
+        <div class="completion-message" role="status">
+          <h2>ტესტი დასრულებულია!</h2>
+          <p>შემდეგ ეტაპზე შეძლებთ შედეგის მიღებას გადახდის შემდეგ.</p>
+        </div>
         }
+      </div>
 
+      <div class="question-footer">
+        <div class="status-area">
+          @if (saveError()) {
+          <p role="alert">პასუხის შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.</p>
+          } @else if (progressSaveError()) {
+          <p role="alert">შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.</p>
+          } @else if (completionError()) {
+          <p role="alert">ტესტის დასრულება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.</p>
+          }
+        </div>
         <div class="question-navigation">
           <button class="previous-button" type="button"
             [disabled]="currentIndex() === 0 || isSaving() || isUpdatingProgress()" (click)="previous()">
@@ -94,23 +105,6 @@
           </button>
         </div>
       </div>
-      @if (progressSaveError()) {
-      <p role="alert">
-        შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.
-      </p>
-      }
-      @if (completionError()) {
-      <p role="alert">
-        ტესტის დასრულება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.
-      </p>
-      }
-
-      @if (isCompleted()) {
-      <div class="completion-message" role="status">
-        <h2>ტესტი დასრულებულია!</h2>
-        <p>შემდეგ ეტაპზე შეძლებთ შედეგის მიღებას გადახდის შემდეგ.</p>
-      </div>
-      }
       }
     </section>
   </main>
