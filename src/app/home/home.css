@@ -14,7 +14,7 @@
   flex-direction: column;
   justify-content: flex-end;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100svh-4rem);
   overflow: hidden;
   background-color: rgb(9, 2, 9);
   padding-bottom: 4rem;
@@ -62,7 +62,7 @@
 .hero__subtitle {
   max-width: 34rem;
   margin: 14px auto 0;
-  color: rgb(249, 2, 249);
+  color: rgb(237, 212, 147);
   font-size: 1.5rem;
   line-height: 1.7;
 }
