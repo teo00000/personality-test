@@ -1,1 +1,74 @@
-<p>result works!</p>
+<main class="result-page">
+
+  @if (isLoading()) {
+    <section class="result-state">
+      <p>შედეგი იტვირთება...</p>
+    </section>
+  }
+
+  @else if (hasError()) {
+    <section class="result-state">
+      <h1>შედეგის მიღება ვერ მოხერხდა</h1>
+      <p>გთხოვთ, სცადოთ ხელახლა.</p>
+      <a routerLink="/">მთავარ გვერდზე დაბრუნება</a>
+    </section>
+  }
+
+  @else if (result(); as personality) {
+    <article class="result-content">
+
+      <header class="result-header">
+        <p class="result-label">შენი პიროვნული ტიპი</p>
+        <h1>{{ personality.title }}</h1>
+      </header>
+
+      <section class="result-description">
+        <p>{{ personality.description }}</p>
+      </section>
+
+      <section class="result-section">
+        <h2>ძლიერი მხარეები</h2>
+        <ul>
+          @for (item of personality.strengths; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="result-section">
+        <h2>რისკები</h2>
+        <ul>
+          @for (item of personality.risks; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="result-section">
+        <h2>სტრესში</h2>
+        <p>{{ personality.stress_response }}</p>
+      </section>
+
+      <section class="result-section">
+        <h2>განვითარების ნაბიჯები</h2>
+        <ul>
+          @for (item of personality.development_steps; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      <footer class="result-disclaimer">
+        <p>
+          ეს აღწერა ზოგადი უპირატესობის სურათია. არ ზომავს უნარს ან
+          კომპეტენციას, არ არის ფსიქოლოგიური შეფასება. დეტალური უკუკავშირი
+          შეგიძლია მენტორისგან მიიღო.
+        </p>
+      </footer>
+
+      <a routerLink="/" class="back-link">მთავარ გვერდზე დაბრუნება</a>
+
+    </article>
+  }
+
+</main>

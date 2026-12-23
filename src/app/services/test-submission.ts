@@ -6,6 +6,16 @@ export interface SavedAnswer {
   answer_option_id: number;
 }
 
+export interface PersonalityResult {
+  personality_code: string;
+  title: string;
+  description: string;
+  strengths: string[];
+  risks: string[];
+  stress_response: string | null;
+  development_steps: string[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -91,17 +101,17 @@ export class TestSubmissionService {
     return data;
   }
 
-  async getResult(submissionId: string): Promise<string> {
-    const { data, error } = await supabase.rpc('get_my_personality_result', {
+  async getResult(submissionId: string): Promise<PersonalityResult> {
+    const { data, error } = await supabase.rpc('get_my_personality_result_details', {
       p_submission_id: submissionId,
     });
 
     if (error) throw error;
 
-    if (typeof data !== 'string' || !data) {
-      throw new Error('Could not retrieve personality result.');
+    if (!data || typeof data !== 'object') {
+      throw new Error('Could not retrieve personality details.');
     }
 
-    return data;
+    return data as PersonalityResult;
   }
 }

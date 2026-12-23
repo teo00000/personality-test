@@ -1,16 +1,20 @@
-# Supabase
-.branches
-.temp
+# Supabase local state
+.branches/
+.temp/
 
 # dotenvx
 .env.keys
 .env.local
 .env.*.local
 
-# private files
-.env
-.env.*
-supabase/.temp/
-supabase/seed.sql
+# Private files and backups
 private/
 backups/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Private seed data
+seed.sql

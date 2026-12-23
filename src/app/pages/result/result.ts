@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
-import { TestSubmissionService } from '../../services/test-submission';
+import { PersonalityResult, TestSubmissionService } from '../../services/test-submission';
 
 @Component({
   selector: 'app-result',
@@ -14,7 +14,7 @@ export class Result implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly submissionService = inject(TestSubmissionService);
 
-  readonly result = signal<string | null>(null);
+  readonly result = signal<PersonalityResult | null>(null);
   readonly isLoading = signal(true);
   readonly hasError = signal(false);
 
@@ -29,12 +29,10 @@ export class Result implements OnInit {
       // Restore the anonymous authentication session
       await this.authService.ensureSession();
 
-      // Retrieve the result from Supabase
-      const personalityType =
-        await this.submissionService.getResult(submissionId);
+      // Retrieve the complete personality description
+      const personalityResult = await this.submissionService.getResult(submissionId);
 
-      this.result.set(personalityType);
-
+      this.result.set(personalityResult);
     } catch (error) {
       console.error('Failed to retrieve personality result:', error);
       this.hasError.set(true);

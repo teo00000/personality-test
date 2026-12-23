@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
+import { Result } from './pages/result/result';
 export const routes: Routes = [
   {
     path: '',
@@ -38,4 +39,8 @@ export const routes: Routes = [
     loadComponent: () => 
       import('./pages/programs/programs').then((m) => m.Programs),
   },
+  {
+    path: 'result',
+    component: Result
+  }
 ];
