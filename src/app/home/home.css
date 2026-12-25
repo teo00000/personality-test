@@ -194,10 +194,61 @@
 
 /* Mentor's approach */
 
+/* ===== მენტორის მიდგომა: mobile first ===== */
 .approach {
-  padding: 4rem 0;
+  --approach-bg: #fbf9f7; /* თბილი, თითქმის თეთრი: უხდება ფოტოს */
+  padding-bottom: 4rem;
   scroll-margin-top: 5.5rem;
-  background: var(--color-primary-soft);
+  /* თეთრი სექციებიდან რბილი გადასვლა ზემოთაც და ქვემოთაც */
+  background: linear-gradient(
+    to bottom,
+    #ffffff,
+    var(--approach-bg) 6rem,
+    var(--approach-bg) calc(100% - 6rem),
+    #ffffff
+  );
+}
+
+.approach__hero {
+  position: relative;
+}
+
+.approach__media {
+  margin: 0;
+}
+
+.approach__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 90% center; /* ვიწრო ეკრანზე ნათია ჩანს */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 62%, transparent);
+}
+
+.approach__intro {
+  position: relative;
+  margin-top: -4.5rem; /* ტექსტი ფოტოს გაფერმკრთალებულ ნაწილზე ადის */
+  margin-bottom: var(--space-8);
+}
+
+.approach .section-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.approach .section-title {
+  font-size: 1.625rem;
+  text-wrap: balance;
+}
+
+.approach .section-description {
+  margin: 0;
+  color: var(--color-text-muted);
 }
 
 .approach__list {
@@ -213,7 +264,9 @@
   counter-increment: step;
   padding: var(--space-6);
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .approach__item::before {
@@ -245,6 +298,99 @@
 .approach__text {
   margin: 0;
   color: var(--color-text-muted);
+}
+
+/* ===== ტაბლეტი: ტექსტი მარცხნივ, ფოტო მარჯვნივ ===== */
+@media (min-width: 768px) {
+  .approach__hero {
+    display: flex;
+    align-items: center;
+    min-height: 34rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .approach__media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 62%;
+  }
+
+  .approach__media img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 85% top;
+    /* ორი ნიღაბი: მარცხენა კიდე + ზედა და ქვედა კიდეები */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 40%),
+      linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 40%),
+      linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+
+  .approach__intro {
+    width: 100%;
+    margin-block: 0;
+  }
+
+  .approach__content {
+    max-width: 48%;
+  }
+
+  .approach .section-title {
+    font-size: 2rem;
+  }
+
+  .approach__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .approach__item {
+    padding: var(--space-4);
+  }
+
+  .approach__title {
+    font-size: 1.0625rem;
+  }
+}
+
+/* ===== დესკტოპი ===== */
+@media (min-width: 1024px) {
+  .approach__hero {
+    min-height: 42rem;
+    max-width: 90rem; /* ძალიან ფართო ეკრანზე ფოტო არ გაიწელოს */
+    margin-inline: auto;
+  }
+
+  .approach__media {
+    width: 58%;
+  }
+
+  .approach__content {
+    max-width: 30rem;
+  }
+
+  .approach .section-title {
+    font-size: 2.5rem;
+  }
+
+  .approach .section-description {
+    font-size: var(--font-size-lg);
+  }
+
+  .approach__list {
+    gap: var(--space-6);
+  }
+
+  .approach__item {
+    padding: var(--space-6);
+  }
+
+  .approach__title {
+    font-size: var(--font-size-lg);
+  }
 }
 
 /* Programs */
