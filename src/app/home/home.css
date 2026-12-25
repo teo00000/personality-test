@@ -200,13 +200,7 @@
   padding-bottom: 4rem;
   scroll-margin-top: 5.5rem;
   /* თეთრი სექციებიდან რბილი გადასვლა ზემოთაც და ქვემოთაც */
-  background: linear-gradient(
-    to bottom,
-    #ffffff,
-    var(--approach-bg) 6rem,
-    var(--approach-bg) calc(100% - 6rem),
-    #ffffff
-  );
+  background: linear-gradient(to bottom, #ffffff, var(--approach-bg) 6rem);
 }
 
 .approach__hero {
@@ -396,9 +390,12 @@
 /* Programs */
 
 .programs {
+  position: relative; /* ჩრდილი ზედა სექციის ზემოდან გამოჩნდეს */
   padding: 4rem 0;
   scroll-margin-top: 5.5rem;
   background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -10px 30px rgb(38 35 53 / 7%);
 }
 
 .programs__grid {
@@ -520,11 +517,11 @@
   padding: var(--space-3) var(--space-4);
   font-weight: 600;
   cursor: pointer;
-  list-style: none;            /* Firefox */
+  list-style: none; /* Firefox */
 }
 
 .faq__question::-webkit-details-marker {
-  display: none;               /* Safari / Chrome */
+  display: none; /* Safari / Chrome */
 }
 
 .faq__question:hover {
@@ -541,7 +538,7 @@
 
 .faq__icon::before,
 .faq__icon::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 50%;
   left: 50%;
@@ -621,10 +618,15 @@
     margin-left: 0;
   }
 
-  .approach__list {
-    grid-template-columns: repeat(3, 1fr);
+  .programs {
+    position: relative; /* ჩრდილი ზედა სექციის ზემოდან გამოჩნდეს */
+    padding: 4rem 0;
+    scroll-margin-top: 5.5rem;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -10px 30px rgb(38 35 53 / 7%);
   }
-  
+
   .faq {
     padding-block: calc(var(--space-8) * 2);
   }
@@ -685,7 +687,7 @@
 
   .hero__media {
     align-self: top;
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(
@@ -726,6 +728,15 @@
     margin-top: 36px;
     padding: 16px 52px;
     font-size: 1.05rem;
+  }
+
+  .programs {
+    position: relative; /* ჩრდილი ზედა სექციის ზემოდან გამოჩნდეს */
+    padding: 4rem 0;
+    scroll-margin-top: 5.5rem;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -10px 30px rgb(38 35 53 / 7%);
   }
 
   .faq__layout {
