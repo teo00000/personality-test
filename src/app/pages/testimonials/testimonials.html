@@ -1,62 +1,99 @@
-
 <section class="testimonials-section">
 
   <div class="testimonials-container">
 
+    <!-- SECTION HEADING -->
     <div class="section-heading">
-      <span class="section-label">ადამიანების გამოცდილება</span>
+
+      <span class="section-label">
+        ადამიანების გამოცდილება
+      </span>
+
       <h2>შეფასებები</h2>
+
       <p>
         გამოცდილება, შთაბეჭდილებები და ცვლილებები,
         რომლებიც ადამიანებმა საკუთარ გზაზე აღმოაჩინეს
       </p>
+
     </div>
 
+
+    <!-- INFINITE CAROUSEL -->
     <div class="testimonials-carousel">
 
-  <button
-    class="arrow-button arrow-left"
-    type="button"
-    (click)="previous()"
-    [disabled]="currentIndex === 0"
-    aria-label="წინა შეფასებები">
-    &#8592;
-  </button>
+      <!-- LEFT ARROW -->
+      <button class="arrow-button arrow-left" type="button" (click)="previous()" aria-label="წინა შეფასებები">
 
-  <div class="testimonials-grid">
+        &lt;
 
-    @for (testimonial of visibleTestimonials; track testimonial.id) {
-      <article class="testimonial-card">
+      </button>
 
-        <div class="quote-mark">“</div>
 
-        <p class="testimonial-text">
-          {{ testimonial.text }}
-        </p>
+      <!-- CAROUSEL VIEWPORT -->
+      <div class="carousel-viewport" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
 
-        <div class="card-bottom">
-          <span class="card-line"></span>
+        <div class="carousel-track" [class.animate]="animate" [style.transform]="trackTransform"
+          (transitionend)="onTransitionEnd($event)">
+
+          @for (slide of slides; track slide.key; let i = $index) {
+
+          <div class="carousel-slide" [style.flex-basis.%]="100 / visibleCount" [attr.aria-hidden]="
+                i < position || i >= position + visibleCount
+                  ? 'true'
+                  : null
+              ">
+
+            <article class="testimonial-card">
+
+              <!-- ANONYMOUS HUMAN SILHOUETTE -->
+              <div class="avatar" [style.background-color]="slide.testimonial.avatarBackground">
+
+                <svg viewBox="0 0 48 48" [style.fill]="slide.testimonial.accent" aria-hidden="true">
+
+                  <circle cx="24" cy="18" r="9" />
+
+                  <path d="M7 48c0-11 7.6-18 17-18s17 7 17 18z" />
+
+                </svg>
+
+              </div>
+
+
+              <!-- TESTIMONIAL TEXT -->
+              <p class="testimonial-text">
+                <span class="opening-quote">„</span>
+                {{ slide.testimonial.text }}
+                <span class="closing-quote">“</span>
+              </p>
+
+
+              <!-- SUBTLE ACCENT -->
+              <div class="card-bottom">
+
+                <span class="card-line" [style.background-color]="slide.testimonial.accent">
+                </span>
+
+              </div>
+
+            </article>
+
+          </div>
+
+          }
+
         </div>
 
-      </article>
-    }
+      </div>
 
-  </div>
 
-  <button
-    class="arrow-button arrow-right"
-    type="button"
-    (click)="next()"
-    [disabled]="currentIndex === maxIndex"
-    aria-label="შემდეგი შეფასებები">
-    &#8594;
-  </button>
+      <!-- RIGHT ARROW -->
+      <button class="arrow-button arrow-right" type="button" (click)="next()" aria-label="შემდეგი შეფასებები">
 
-</div>
+        &gt;
 
-    <div class="carousel-progress">
-      {{ currentIndex + 1 }}–{{ currentIndex + visibleTestimonials.length }}
-      / {{ testimonials.length }}
+      </button>
+
     </div>
 
   </div>
