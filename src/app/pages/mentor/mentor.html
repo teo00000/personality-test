@@ -1,196 +1,144 @@
+<header class="site-header">
+  <a routerLink="/" class="site-logo" aria-label="მთავარი გვერდი">NATIA<br />CHIKOVANI</a>
 
-<main class="mentor-page">
+  <nav class="site-nav" aria-label="მთავარი ნავიგაცია">
+    <a routerLink="/">მთავარი</a>
+    <button type="button" (click)="about.scrollIntoView({ behavior: 'smooth' })">მენტორი</button>
+    <button type="button" (click)="approach.scrollIntoView({ behavior: 'smooth' })">მიდგომა</button>
+  </nav>
 
+  <a routerLink="/test-intro" class="header-cta">გაიარე ტესტი <span aria-hidden="true">→</span></a>
+</header>
+
+<main>
   <!-- Hero -->
   <section class="mentor-hero">
-    <div class="container hero-container">
+    <img src="images/natia.jpg" alt="ნათია ჩიქოვანი" class="hero-photo" />
 
-      <div class="hero-content">
-
-        <h1>ნათია ჩიქოვანი</h1>
-
-        <p class="mentor-role">
-          პიროვნული განვითარებისა და მართვის მენტორი
-        </p>
-
-        <p class="hero-description">
-          ,,პიროვნული განვითარება იწყება საკუთარი თავის უკეთ შეცნობით,
-          მიზნების გაცნობიერებითა და იმ ნაბიჯების გადადგმით,
-          რომლებიც სასურველ შედეგამდე მიგვიყვანს."
-        </p>
-      </div>
-
-      <div class="hero-image-wrapper">
-        <div class="image-decoration"></div>
-        <img
-          src="/images/natia.jpg"
-          alt="ნათია ჩიქოვანი — პიროვნული განვითარებისა და მართვის მენტორი"
-          class="mentor-photo"
-        />
-      </div>
-
+    <div class="container hero-content">
+      <h1>ნათია ჩიქოვანი</h1>
+      <p class="mentor-role">პიროვნული განვითარებისა და მართვის მენტორი</p>
+      <span class="accent-line"></span>
+      <p class="hero-description">
+        „პიროვნული განვითარება იწყება საკუთარი თავის უკეთ შეცნობით, მიზნების გაცნობიერებითა
+        და იმ ნაბიჯების გადადგმით, რომლებიც სასურველ შედეგამდე მიგვიყვანს.“
+      </p>
+      <button type="button" class="btn btn-secondary pill" (click)="about.scrollIntoView({ behavior: 'smooth' })">
+        მენტორის შესახებ <span aria-hidden="true">↓</span>
+      </button>
     </div>
   </section>
 
+  <!-- Biography -->
+  <section class="biography" #about>
+    <div class="container biography-grid">
+      <div>
+        <span class="section-label">მენტორის შესახებ</span>
+        <h2>ნათია ჩიქოვანი</h2>
+        <span class="accent-line purple"></span>
 
-  
-<section class="biography">
-  <div class="biography-container">
+        <p>
+          ნათიას საქმიანობის მთავარი მიმართულება ადამიანების პროფესიული და პიროვნული ზრდა, მათი
+          შესაძლებლობების გამოვლენა და მიზანმიმართულად მოქმედების დაწყების ხელშეწყობაა. მას
+          მენეჯმენტის სფეროში 12-წლიანი პროფესიული გამოცდილება აქვს.
+        </p>
+        <p>
+          ნათიამ თავად გაიარა პიროვნული ზრდისა და თვითშემეცნების გზა. ამიტომ მისი გამოცდილებით,
+          ცვლილება მხოლოდ მოტივაციას არ ეფუძნება: იწყება საკუთარი თავის შეცნობით, აღქმის
+          ცვლილებითა და დისციპლინირებული მოქმედებით. ამ გამოცდილებამ მას ადამიანების საჭიროებების
+          უკეთ გააზრების, მათი პოტენციალის დანახვისა და საკუთარი ცოდნისა და გამოცდილების სხვების
+          განვითარების ხელშეწყობისთვის გამოყენების შესაძლებლობა მისცა.
+        </p>
+        <p>
+          მისი პროფესიული განათლება მოიცავს ტურიზმის მენეჯმენტის მიმართულებას და სერტიფიცირებას
+          ბიზნესის მართვასა და მენეჯმენტში. ამასთანავე, გავლილი აქვს არაერთი პროფესიული
+          სასერტიფიკატო პროგრამა ბავშვთა და ზრდასრულთა ფსიქოლოგიის, აღზრდის, ინკლუზიის,
+          კომუნიკაციისა და სტრესის მართვის ეფექტური სტრატეგიების მიმართულებით.
+        </p>
+        <p>
+          პროფესიული გამოცდილება, უწყვეტი თვითგანვითარება და ადამიანებთან მუშაობის მრავალწლიანი
+          პრაქტიკა ქმნის ნათიას საქმიანობის საფუძველს — მისცეს მიმართულება თითოეულ ადამიანს
+          საკუთარი შესაძლებლობების აღმოჩენაში, პიროვნულ ზრდასა და მართვის უნარების განვითარებაში.
+        </p>
 
-    <div class="biography-content">
-      <span class="section-label">მენტორის შესახებ</span>
+        <div class="experience">
+          <span class="icon-circle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18M12 12v3" /></svg>
+          </span>
+          <div>
+            <p class="experience-years"><strong>12+</strong> წელი გამოცდილება</p>
+            <p class="experience-quote">„ზრდა საკუთარი თავის შეცნობით იწყება“</p>
+          </div>
+        </div>
+      </div>
 
-      <h2>ნათია ჩიქოვანი</h2>
-
-      <div class="heading-accent"></div>
-
-      <p>
-        ნათიას საქმიანობის მთავარი მიმართულება ადამიანების პროფესიული და
-        პიროვნული ზრდა, მათი შესაძლებლობების გამოვლენა და მიზანმიმართულად მოქმედების დაწყების ხელშეწყობაა. მას მენეჯმენტის სფეროში 12-წლიანი პროფესიული გამოცდილება აქვს.
-      </p>
-
-      <p>
-        ნათიამ თავად გაიარა პიროვნული ზრდისა და თვითშემეცნების გზა. ამიტომ მისი გამოცდილებით,  ცვლილება მხოლოდ მოტივაციას არ ეფუძნება: იწყება საკუთარი თავის შეცნობით, აღქმის ცვლილებითა და დისციპლინირებული მოქმედებით. ამ გამოცდილებამ მას
-        ადამიანების საჭიროებების უკეთ გააზრების, მათი პოტენციალის დანახვისა
-        და საკუთარი ცოდნისა და გამოცდილების სხვების განვითარების
-        ხელშეწყობისთვის გამოყენების შესაძლებლობა მისცა.
-      </p>
-
-      <p>
-        მისი პროფესიული განათლება მოიცავს ტურიზმის მენეჯმენტის მიმართულებას
-        და სერტიფიცირებას ბიზნესის მართვასა და მენეჯმენტში. ამასთანავე,
-        გავლილი აქვს არაერთი პროფესიული სასერტიფიკატო პროგრამა ბავშვთა
-        და ზრდასრულთა ფსიქოლოგიის, აღზრდის, ინკლუზიის, კომუნიკაციისა და სტრესის მართვის
-        ეფექტური სტრატეგიების მიმართულებით.
-      </p>
-
-      <p>
-        პროფესიული გამოცდილება, უწყვეტი თვითგანვითარება და ადამიანებთან
-        მუშაობის მრავალწლიანი პრაქტიკა ქმნის ნათიას საქმიანობის საფუძველს — მისცეს მიმართულება თითოეულ ადამიანს
-        საკუთარი შესაძლებლობების აღმოჩენაში, პიროვნულ ზრდასა და მართვის
-        უნარების განვითარებაში.
-      </p>
-
-      <div class="experience">
-        <span class="experience-number">12+</span>
-        <span class="experience-text">
-          წელი. "ზრდა საკუთარი თავის შეცნობით იწყება"
-        </span>
+      <div class="biography-image">
+        <img src="images/natia.jpg" alt="" />
       </div>
     </div>
-
-    <div class="biography-image">
-      <div class="image-frame">
-        <img src="images/natia.jpg" alt="ნათია ჩიქოვანი">
-      </div>
-      <div class="image-decoration"></div>
-    </div>
-
-  </div>
-</section>
-
+  </section>
 
   <!-- Approach -->
-  
-<section class="mentor-approach">
-  <div class="approach-container">
+  <section class="mentor-approach" #approach>
+    <div class="container">
+      <div class="approach-heading">
+        <span class="section-label">მენტორის მიდგომა</span>
+        <h2>ცვლილება იწყება <span>შენით</span></h2>
+        <span class="accent-line purple"></span>
+        <p>
+          თითოეულ ადამიანს აქვს შესაძლებლობა, გახდეს საკუთარი თავის საუკეთესო ვერსია —
+          გააზრებული არჩევანით, მოქმედებითა და საკუთარი ძლიერი მხარეების შეცნობით.
+        </p>
+        <p>
+          ჩემი მიზანია, დაგეხმარო ზრდასა და მიზანმიმართული მოქმედების დაწყებაში. შეძლო მართვა
+          კონტროლის მაგიერ და ფიქრის ნაცვლად გააზრებული გადაწყვეტილებების მიღება.
+        </p>
+      </div>
 
-    <div class="approach-heading">
-      <span class="section-label">მენტორის მიდგომა</span>
-
-      <h2>ცვლილება იწყება <span>შენით</span></h2>
-
-      <p class="approach-intro">
-        თითოეულ ადამიანს აქვს შესაძლებლობა, გახდეს საკუთარი თავის
-        საუკეთესო ვერსია — გააზრებული არჩევანით, მოქმედებითა და
-        საკუთარი ძლიერი მხარეების შეცნობით.
-      </p>
-
-      <p class="approach-description">
-        ჩემი მიზანია, დაგეხმარო ზრდასა და მიზანმიმართული მოქმედების დაწყებაში. შეძლო მართვა კონტროლის მაგიერ
-        და ფიქრის ნაცვლად გააზრებული გადაწყვეტილებების მიღება.
-      </p>
-    </div>
-
-    <div class="principles-heading">
       <h3>შენი განვითარების ახალი საფუძველი</h3>
-      <span class="heading-line"></span>
+      <span class="accent-line purple"></span>
+
+      <ul class="principles">
+        <li>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg></span>
+          <div><h4>მოქმედება</h4><p>ფიქრის ნაცვლად — გადადგი პირველი ნაბიჯი.</p></div>
+        </li>
+        <li>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 5-10 11L2 9zM2 9h20M9 4L7 9l5 11 5-11-2-5" /></svg></span>
+          <div><h4>გაბედული ნაბიჯები</h4><p>რისკი — შიშის ნაცვლად.</p></div>
+        </li>
+        <li>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-6 0 3 3 0 0 0-2 5 4 4 0 0 0 1 7 3 3 0 0 0 7 1V5a3 3 0 0 1 6 0 3 3 0 0 1 2 5 4 4 0 0 1-1 7 3 3 0 0 1-7 1" /></svg></span>
+          <div><h4>ლოგიკური ანალიზი</h4><p>დაეყრდენი გამოცდილებას და ლოგიკური ანალიზის მეშვეობით მიიღე გადაწყვეტილებები.</p></div>
+        </li>
+        <li>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21a8 8 0 0 1 16 0" /></svg></span>
+          <div><h4>თვითშეფასება</h4><p>საკუთარი თავის შეფასება იწყება იქიდან, როდესაც სხვისი აზრი აღარ განსაზღვრავს შენს აღქმასა და მოქმედებას.</p></div>
+        </li>
+        <li>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C12 7 8 5 3 5c0 5 4 7 9 7zM12 12c0-4 3-7 9-7 0 5-4 7-9 7z" /></svg></span>
+          <div><h4>თვითშემეცნება</h4><p>შეიცანი შენი ძლიერი და განსავითარებელი მხარეები და გამოიყენე ზრდისთვის.</p></div>
+        </li>
+      </ul>
+
+      <div class="closing">
+        <p>იყო საკუთარი თავის საუკეთესო ვერსია</p>
+        <h3>გააზრებული არჩევანია</h3>
+        <span class="accent-line"></span>
+        <p class="closing-final">შენ ხარ უნიკალური</p>
+        <p>აღმოაჩინე საკუთარი შესაძლებლობები</p>
+      </div>
     </div>
-
-    <div class="principles-grid">
-
-      <div class="principle-card">
-        <span class="principle-number">01</span>
-        <div class="principle-icon">↗</div>
-        <h4>მოქმედება</h4>
-        <p>ფიქრის ნაცვლად — გადადგი პირველი ნაბიჯი.</p>
-      </div>
-
-      <div class="principle-card">
-        <span class="principle-number">02</span>
-        <div class="principle-icon">◇</div>
-        <h4>გაბედული ნაბიჯები</h4>
-        <p>რისკი — შიშის ნაცვლად.</p>
-      </div>
-
-      <div class="principle-card">
-        <span class="principle-number">03</span>
-        <div class="principle-icon">⌘</div>
-        <h4>ლოგიკური ანალიზი</h4>
-        <p>დაეყრდენი გამოცდილებას და ლოგიკური ანალიზის მეშვეობით მიიღე გადაწყვეტილებები.</p>
-      </div>
-
-      <div class="principle-card">
-        <span class="principle-number">04</span>
-        <div class="principle-icon">◎</div>
-        <h4>თვითშეფასება</h4>
-        <p>საკუთარი თავის შეფასება იწყება იქიდან, როდესაც სხვისი აზრი აღარ განსაზღვრავს შენს აღქმასა და მოქმედებას.</p>
-      </div>
-
-      <div class="principle-card">
-        <span class="principle-number">05</span>
-        <div class="principle-icon">✧</div>
-        <h4>თვითშემეცნება</h4>
-        <p>შეიცანი შენი ძლიერი და განსავითარებელი მხარეები და გამოიყენე ზრდისთვის.</p>
-      </div>
-
-    </div>
-
-    <div class="approach-closing">
-      <p>
-        იყო საკუთარი თავის საუკეთესო ვერსია
-      </p>
-      <h3>გააზრებული არჩევანია</h3>
-      <span class="closing-divider"></span>
-      <p class="closing-final">შენ ხარ უნიკალური</p>
-      <p class="closing-subtitle">
-        აღმოაჩინე საკუთარი შესაძლებლობები
-      </p>
-    </div>
-
-  </div>
-</section>
+  </section>
 
   <!-- Test connection -->
   <section class="mentor-cta">
     <div class="container">
-      <div class="cta-content">
-        <span class="eyebrow">შენი განვითარების შემდეგი ნაბიჯი</span>
-
-        <h2>გაიცანი საკუთარი თავი უკეთ</h2>
-
-        <p>
-          დაიწყე პიროვნული განვითარების გზა საკუთარი შესაძლებლობების
-          გაცნობიერებით.
-        </p>
-
-        <a routerLink="/test-intro" class="btn btn-secondary">
-          გაიარე ტესტი
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
+      <span class="section-label">შენი განვითარების შემდეგი ნაბიჯი</span>
+      <span class="accent-line"></span>
+      <h2>გაიცანი საკუთარი თავი უკეთ</h2>
+      <p>დაიწყე პიროვნული განვითარების გზა საკუთარი შესაძლებლობების გაცნობიერებით.</p>
+      <a routerLink="/test-intro" class="btn pill">გაიარე ტესტი <span aria-hidden="true">→</span></a>
     </div>
   </section>
-
 </main>
-
