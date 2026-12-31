@@ -3,6 +3,14 @@
   --section-space: var(--space-8);
 }
 
+.programs-logo {
+  color: white;
+  text-decoration: none;
+  padding-left: 1rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
 .programs-page > section {
   padding-block: var(--section-space);
 }
@@ -24,6 +32,12 @@
   --theme: var(--color-accent);
   --theme-soft: #eaf6fb;
   --theme-on: var(--color-text);   /* ღია ფონზე ბნელი ტექსტი */
+}
+
+.theme-beige {
+  --theme: rgb(238, 238, 161);
+  --theme-soft: beige;
+  --theme-on: var(--color-text);
 }
 
 /* ღილაკები გვერდისთვის */
@@ -50,6 +64,11 @@
 .btn-light:hover {
   color: var(--color-dark-bg);
   background: var(--color-primary-light);
+}
+
+.btn-beige {
+  color: var(--color-dark-bg);
+  background: rgb(238, 238, 161);
 }
 
 .eyebrow {
@@ -111,6 +130,10 @@
 .programs-hero__content,
 .programs-final__content {
   max-width: 40rem;
+}
+
+.programs-hero__content {
+  margin-top: 1rem;
 }
 
 /* ===== მიმოხილვა ===== */
@@ -319,6 +342,10 @@
 
 /* ===== 1024px+ ===== */
 @media (min-width: 1024px) {
+  .programs-logo {
+    padding-left: 13rem;
+  }
+
   .programs-grid {
     grid-template-columns: repeat(3, 1fr);
   }
